@@ -1,0 +1,26 @@
+{
+  "name": "@brainz/remediation-worker",
+  "version": "0.1.0",
+  "description": "Worker SBOM + scan de vulnérabilités + remédiation (déterministe puis Claude) + pull requests, pour Java, TypeScript/JavaScript et Python.",
+  "type": "module",
+  "private": true,
+  "bin": { "brainz-worker": "dist/cli.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.337",
+    "@octokit/rest": "^22.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}
