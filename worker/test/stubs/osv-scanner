@@ -1,0 +1,21 @@
+#!/usr/bin/env node
+// Stub d'osv-scanner pour les tests : lit les lockfiles/manifestes du dossier courant
+// et signale minimist 1.2.0 (npm), idna 2.5 (PyPI) et log4j-core 2.14.1 (Maven).
+import fs from "node:fs";
+const read = (f) => (fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "");
+const packages = [];
+const lock = read("package-lock.json");
+if (/"node_modules\/minimist":\s*\{\s*"version":\s*"1\.2\.0"/.test(lock)) packages.push(pkg("minimist", "1.2.0", "npm", "GHSA-xvch-5gv4-984h", "CVE-2021-44906", "CRITICAL", "1.2.6"));
+if (/^idna==2\.5\b/m.test(read("requirements.txt"))) packages.push(pkg("idna", "2.5", "PyPI", "GHSA-jjg7-2v4v-x38h", "CVE-2024-3651", "MODERATE", "3.7"));
+if (/<artifactId>log4j-core<\/artifactId>\s*<version>2\.14\.1<\/version>/.test(read("pom.xml"))) packages.push(pkg("org.apache.logging.log4j:log4j-core", "2.14.1", "Maven", "GHSA-jfh8-c2jp-5v3q", "CVE-2021-44228", "CRITICAL", "2.15.0"));
+process.stdout.write(JSON.stringify({ results: packages.length ? [{ source: { path: process.cwd() }, packages }] : [] }));
+process.exit(packages.length ? 1 : 0);
+
+function pkg(name, version, ecosystem, id, cve, sev, fixed) {
+  return {
+    package: { name, version, ecosystem },
+    vulnerabilities: [{ id, aliases: [cve], summary: `Vulnérabilité de test ${cve}`, database_specific: { severity: sev },
+      affected: [{ package: { name, ecosystem }, ranges: [{ type: "ECOSYSTEM", events: [{ introduced: "0" }, { fixed }] }] }] }],
+    groups: [{ ids: [id], max_severity: sev === "CRITICAL" ? "9.8" : "6.5" }],
+  };
+}

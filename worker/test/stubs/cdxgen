@@ -1,0 +1,5 @@
+#!/usr/bin/env node
+// Stub de cdxgen pour les tests : écrit un SBOM CycloneDX minimal.
+import fs from "node:fs";
+const out = process.argv[process.argv.indexOf("-o") + 1];
+fs.writeFileSync(out, JSON.stringify({ bomFormat: "CycloneDX", specVersion: "1.6", components: [{ name: "stub" }] }));
