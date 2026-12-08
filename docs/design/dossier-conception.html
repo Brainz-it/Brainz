@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dossier de conception Brainz Forge</title>
-<meta name="claude:search" content="Dossier de conception complet d'une software factory IA gouvernée : spécification fonctionnelle, parcours et wireframes, design UI, architecture avec Claude Code comme harnais de développement, clé IA du client, mode extension, plugins, harnais de gouvernance, sécurité, conformité, dossier d'exploitation, hébergement et timeline projet. Document technique avec un bandeau vert et une ligne de phases façon plan de transport. Aussi appelé design doc, cahier des charges, dossier d'architecture.">
+<meta name="claude:search" content="Dossier de conception complet d'une software factory IA gouvernée : spécification fonctionnelle, parcours et wireframes, design UI, architecture avec Claude Code comme harnais de développement, clé IA du client, mode extension, plugins, repo commun, déploiement on-premise, harnais de gouvernance, sécurité, conformité, dossier d'exploitation, hébergement et timeline projet. Document technique avec un bandeau vert et une ligne de phases façon plan de transport. Aussi appelé design doc, cahier des charges, dossier d'architecture.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -177,7 +177,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 
 <header class="band hero" id="synthese">
 <div class="in">
-<p class="ver">Version 0.3.1 du 8 décembre 2026 : socle Brainz Security, clé du client, extension, plugins ; moteur corrigé et testé</p>
+<p class="ver">Version 0.4 du 8 décembre 2026 : décisions de cadrage prises, repo commun brainz-core, on-premise</p>
 <h1>Dossier de conception Brainz Forge</h1>
 <p class="lead">Brainz Forge fait produire du code par Claude Code, avec la clé IA du client si elle le souhaite, sous un harnais de gouvernance : 8 phases, 5 portes humaines, 2 portes automatiques, et au moins deux personnes distinctes qui signent chaque run. Le MVP brownfield est livrable en 14 semaines, sprint de correction compris ; le greenfield arrive en V1.</p>
 
@@ -202,27 +202,29 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 </header>
 
 <nav class="scroll" aria-label="Sections">
-<a href="#decisions">Décisions</a><a href="#spec">Spec fonctionnelle</a><a href="#parcours">Parcours</a><a href="#wireframes">Wireframes</a><a href="#design">Design UI</a><a href="#architecture">Architecture</a><a href="#harness">Harnais</a><a href="#socle">Socle commun</a><a href="#byok">Clé du client</a><a href="#extension">Extension</a><a href="#plugins">Plugins</a><a href="#securite">Sécurité</a><a href="#conformite">Conformité</a><a href="#exploitation">Exploitation</a><a href="#hebergement">Hébergement</a><a href="#economie">Économie</a><a href="#timeline">Timeline</a><a href="#revue">Suivi de la revue</a>
+<a href="#decisions">Décisions</a><a href="#spec">Spec fonctionnelle</a><a href="#parcours">Parcours</a><a href="#wireframes">Wireframes</a><a href="#design">Design UI</a><a href="#architecture">Architecture</a><a href="#harness">Harnais</a><a href="#socle">Socle commun</a><a href="#core">Repo commun</a><a href="#onprem">On-premise</a><a href="#byok">Clé du client</a><a href="#extension">Extension</a><a href="#plugins">Plugins</a><a href="#securite">Sécurité</a><a href="#conformite">Conformité</a><a href="#exploitation">Exploitation</a><a href="#hebergement">Hébergement</a><a href="#economie">Économie</a><a href="#timeline">Timeline</a><a href="#revue">Suivi de la revue</a>
 </nav>
 
 <section class="band" id="decisions"><div class="in">
-<h2>Quatre décisions prises, huit encore à trancher avant le sprint 0</h2>
-<p class="kicker">Les décisions prises le 8 décembre sont intégrées partout dans ce dossier. Pour les autres, la recommandation est celle sur laquelle le dossier est construit.</p>
+<h2>Toutes les décisions de cadrage sont prises</h2>
+<p class="kicker">Décisions du 8 décembre 2026. Le reste du dossier est aligné sur ce tableau.</p>
 <div class="scroll"><table class="stack dec">
-<thead><tr><th>Sujet</th><th>Statut</th><th>Choix ou recommandation</th><th>Pourquoi</th></tr></thead>
+<thead><tr><th>Sujet</th><th>Statut</th><th>Choix</th><th>Conséquence</th></tr></thead>
 <tbody>
-<tr><td>Nom du produit</td><td><span class="tag mvp">Décidé</span></td><td>Brainz Forge</td><td>Validé le 8 décembre</td></tr>
-<tr><td>Harnais de développement</td><td><span class="tag mvp">Décidé</span></td><td>Claude Code par défaut</td><td>Mode headless, hooks, permissions gérées, MCP et télémétrie : tout ce qu'il faut pour l'encadrer</td></tr>
-<tr><td>Hébergeurs étudiés</td><td><span class="tag mvp">Décidé</span></td><td>DigitalOcean ajouté à Scaleway, OVH et AWS Paris</td><td>Voir la comparaison dans la section Hébergement</td></tr>
-<tr><td>Socle technique</td><td><span class="tag v1">À trancher</span></td><td>Réutiliser la plateforme Brainz Security (NestJS, React, runners, plugins)</td><td>Évite une seconde plateforme ; remplace le template Wasp</td></tr>
-<tr><td>IA du client</td><td><span class="tag mvp">Décidé</span></td><td>Mode clé du client disponible dès le MVP</td><td>Anthropic, Bedrock, Vertex ; la clé n'entre jamais dans la sandbox</td></tr>
-<tr><td>Mode extension</td><td><span class="tag v1">À trancher</span></td><td>GitHub App avec statut requis au MVP, plugin Claude Code en V1</td><td>La garantie vient du contrôle au merge</td></tr>
-<tr><td>Hébergeur du MVP SaaS</td><td><span class="tag v1">À trancher</span></td><td>DigitalOcean (Amsterdam ou Francfort)</td><td>Simple, peu coûteux, pgvector géré ; offre européenne ou on-prem pour les clients régulés</td></tr>
-<tr><td>Harnais de gouvernance</td><td><span class="tag v1">À trancher</span></td><td>Construire le cœur (forge-core) dans le socle Brainz, réutiliser Cedar, hooks Claude Code et un ancrage externe</td><td>Le cycle de bout en bout n'existe nulle part ; les briques autour existent</td></tr>
-<tr><td>Forge Git au MVP</td><td><span class="tag v1">À trancher</span></td><td>GitHub seul</td><td>GitLab en V1</td></tr>
-<tr><td>Orchestrateur</td><td><span class="tag v1">À trancher</span></td><td>Celui du socle Brainz (Postgres) ; Temporal seulement si besoin</td><td>Il gère déjà approbations, reprises et baux ; une brique de moins à opérer</td></tr>
-<tr><td>Langages indexés au MVP</td><td><span class="tag v1">À trancher</span></td><td>TypeScript et Java</td><td>Python et C# en V1</td></tr>
-<tr><td>Isolation de la sandbox</td><td><span class="tag v1">À trancher</span></td><td>Droplets dédiés avec gVisor, validé par un spike en S0</td><td>Le support de gVisor sur le Kubernetes géré de DigitalOcean n'est pas confirmé</td></tr>
+<tr><td>Nom</td><td><span class="tag mvp">Décidé</span></td><td>Brainz Forge</td><td>–</td></tr>
+<tr><td>Harnais de développement</td><td><span class="tag mvp">Décidé</span></td><td>Claude Code par défaut</td><td>Encadré par settings gérés, hooks et forge-guard</td></tr>
+<tr><td>Socle technique</td><td><span class="tag mvp">Décidé</span></td><td>Socle de Brainz Security partagé</td><td>NestJS et React ; template Wasp abandonné</td></tr>
+<tr><td>Repo commun</td><td><span class="tag mvp">Décidé</span></td><td>Nouveau repo brainz-core : plugin-sdk, schema, ai, governance, agent, runner</td><td>Un seul runner pour les deux produits</td></tr>
+<tr><td>Intégration du commun</td><td><span class="tag mvp">Décidé</span></td><td>git subtree dans core/ ; modifications seulement dans brainz-core</td><td>Contrôle CI de l'arbre core/ dans chaque produit</td></tr>
+<tr><td>Repo du produit</td><td><span class="tag mvp">Décidé</span></td><td>Nouveau repo privé brainz-forge</td><td>Le repo Brainz garde la documentation</td></tr>
+<tr><td>Orchestrateur</td><td><span class="tag mvp">Décidé</span></td><td>Celui du socle (Postgres)</td><td>Pas de Temporal, ni en SaaS ni chez le client</td></tr>
+<tr><td>Hébergement SaaS</td><td><span class="tag mvp">Décidé</span></td><td>DigitalOcean, Amsterdam ou Francfort</td><td>Sandbox sur droplets dédiés, à valider en S0</td></tr>
+<tr><td>On-premise</td><td><span class="tag mvp">Décidé</span></td><td>Hybride au MVP, complet en V1, sans internet en V1</td><td>Helm et Docker Compose</td></tr>
+<tr><td>IA du client</td><td><span class="tag mvp">Décidé</span></td><td>Clé du client, Bedrock, Vertex, passerelle du client</td><td>La clé n'entre jamais dans la sandbox</td></tr>
+<tr><td>Mode extension</td><td><span class="tag mvp">Décidé</span></td><td>GitHub App avec statut requis au MVP, plugin Claude Code en V1</td><td>La garantie vient du contrôle au merge</td></tr>
+<tr><td>Forges Git</td><td><span class="tag mvp">Décidé</span></td><td>GitHub et GitLab au MVP</td><td>Plugins GitHub et GitLab de Security réutilisés</td></tr>
+<tr><td>Langages</td><td><span class="tag mvp">Décidé</span></td><td>TypeScript/JavaScript, Java, Python</td><td>C# en V1</td></tr>
+<tr><td>Signature</td><td><span class="tag mvp">Décidé</span></td><td>Session et hash au MVP, WebAuthn en V1</td><td>–</td></tr>
 </tbody></table></div>
 </div></section>
 <section class="band" id="spec"><div class="in">
@@ -233,7 +235,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 <div class="cols">
 <div>
 <p>Les équipes utilisent des assistants de code, mais personne ne peut dire qui a décidé quoi, avec quel modèle, ni sur quelle base un changement a été accepté. Les secteurs régulés bloquent ces usages ; les offres gouvernées (Blitzy, Solario) visent des contrats à six ou sept chiffres.</p>
-<p><b>Hors périmètre du MVP</b> : greenfield, GitLab, SSO, on-prem, modèles open-weight, repos de plus de 500 000 lignes, mise en production chez le client.</p>
+<p><b>Hors périmètre du MVP</b> : greenfield, SSO SAML, on-premise complet, installation sans internet, modèles open-weight, repos de plus de 500 000 lignes, mise en production chez le client.</p>
 </div>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Objectif du MVP</th><th>Mesure</th><th>Cible</th></tr></thead>
@@ -317,11 +319,11 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 <tbody>
 <tr><td>Organisation</td><td>Comptes, organisations, rôles, invitations, facturation Stripe</td><td><span class="tag mvp">MVP</span></td></tr>
 <tr><td>Organisation</td><td>SSO SAML, SCIM, délégation</td><td><span class="tag v1">V1</span></td></tr>
-<tr><td>Intégrations</td><td>GitHub App : import, branche, PR, statut requis</td><td><span class="tag mvp">MVP</span></td></tr>
+<tr><td>Intégrations</td><td>GitHub et GitLab : import, branche, PR ou MR, statut requis</td><td><span class="tag mvp">MVP</span></td></tr>
 <tr><td>Intégrations</td><td>Import de CVE (Dependabot, Semgrep) et de tickets GitHub Issues</td><td><span class="tag mvp">MVP</span></td></tr>
-<tr><td>Intégrations</td><td>GitLab, Jira, Linear, Snyk, SonarQube</td><td><span class="tag v1">V1</span></td></tr>
-<tr><td>Contexte</td><td>Indexation TypeScript et Java, graphe de code, spec vivante, Scan gratuit</td><td><span class="tag mvp">MVP</span></td></tr>
-<tr><td>Contexte</td><td>Python, C#, réindexation incrémentale ; langages anciens</td><td><span class="tag v1">V1</span> <span class="tag v2">V2</span></td></tr>
+<tr><td>Intégrations</td><td>Jira, Linear, Snyk, SonarQube</td><td><span class="tag v1">V1</span></td></tr>
+<tr><td>Contexte</td><td>Indexation TypeScript, Java et Python, graphe de code, spec vivante, Scan gratuit</td><td><span class="tag mvp">MVP</span></td></tr>
+<tr><td>Contexte</td><td>C#, réindexation incrémentale ; langages anciens</td><td><span class="tag v1">V1</span> <span class="tag v2">V2</span></td></tr>
 <tr><td>Cycle de vie</td><td>Intent, spec de changement, plan, exécution, vérification, revue, livraison</td><td><span class="tag mvp">MVP</span></td></tr>
 <tr><td>Cycle de vie</td><td>Greenfield : spec produit, 2 golden paths, livraison par lots</td><td><span class="tag v1">V1</span></td></tr>
 <tr><td>Portes</td><td>Build, tests, lint, Semgrep, gitleaks, périmètre, tests supprimés, caractérisation</td><td><span class="tag mvp">MVP</span></td></tr>
@@ -329,8 +331,8 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 <tr><td>Gouvernance</td><td>Toutes les règles MVP ci-dessus, éditeur de politiques, journal signé et ancré, export</td><td><span class="tag mvp">MVP</span></td></tr>
 <tr><td>Outils</td><td>CLI forge : scan, run, approve, export, verify</td><td><span class="tag mvp">MVP</span></td></tr>
 <tr><td>Modèles</td><td>Claude via la passerelle, liste blanche, budgets</td><td><span class="tag mvp">MVP</span></td></tr>
-<tr><td>Déploiement</td><td>SaaS multi-organisation sur un hébergeur UE</td><td><span class="tag mvp">MVP</span></td></tr>
-<tr><td>Déploiement</td><td>On-prem (Helm), modèles open-weight</td><td><span class="tag v1">V1</span></td></tr>
+<tr><td>Déploiement</td><td>SaaS sur DigitalOcean ; hybride avec runners chez le client</td><td><span class="tag mvp">MVP</span></td></tr>
+<tr><td>Déploiement</td><td>On-premise complet (Helm, Compose), sans internet, modèles open-weight</td><td><span class="tag v1">V1</span></td></tr>
 <tr><td>Transformation</td><td>Remplacement d'un SaaS par du code possédé</td><td><span class="tag v2">V2</span></td></tr>
 </tbody></table></div>
 
@@ -737,6 +739,131 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 </div>
 </div></section>
 
+<section class="band" id="core"><div class="in">
+<h2>Repo commun brainz-core : un seul code partagé, intégré par git subtree dans chaque produit</h2>
+<p class="kicker">Les composants communs à Brainz Security et Brainz Forge vivent dans un repo privé brainz-core. Chaque produit l'intègre dans un dossier core/ avec git subtree. Le code commun ne se modifie que dans brainz-core.</p>
+
+<div class="cols">
+<div>
+<h3>Contenu</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Dossier de brainz-core</th><th>Origine</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td>packages/plugin-sdk</td><td>security-platform/packages/plugin-sdk</td><td>Contrat des plugins, kit de tests de contrat</td></tr>
+<tr><td>packages/schema</td><td>security-platform/packages/schema</td><td>Schémas partagés</td></tr>
+<tr><td>packages/ai</td><td>security-platform/packages/ai</td><td>Connexions IA du client</td></tr>
+<tr><td>packages/governance</td><td>Brainz/forge-core</td><td>Harnais de gouvernance, journal signé, forge-guard</td></tr>
+<tr><td>packages/agent</td><td>security-platform/packages/engine (claude.ts)</td><td>Lancement confiné de Claude Code</td></tr>
+<tr><td>apps/runner</td><td>security-platform/apps/runner</td><td>Runner unique pour les deux produits, SaaS et on-premise</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>Organisation des repos</h3>
+<div class="codewrap"><pre>Brainz-it/brainz-core        privé, source de vérité du code commun
+Brainz-it/security-platform  produit Security  + core/ (subtree)
+Brainz-it/brainz-forge       produit Forge     + core/ (subtree)
+Brainz-it/Brainz             documentation, dossier de conception</pre></div>
+<p class="note">brainz-forge reprend la structure de security-platform : apps/api (NestJS), apps/web (React), plugins/, deploy/ (Helm et Compose).</p>
+</div>
+</div>
+
+<h3>Cycle de modification</h3>
+<ol class="flow">
+<li><b>PR sur brainz-core</b>Revue, tests unitaires et de contrat</li>
+<li><b>Tag</b>Version semver, par exemple v0.4.0, avec notes de version</li>
+<li><b>PR dans chaque produit</b>git subtree pull du tag dans core/</li>
+<li class="g"><b>CI du produit</b>Tous ses tests sur la nouvelle version du core</li>
+<li><b>Merge</b>Les deux produits passent sur la même version mineure sous un mois</li>
+</ol>
+
+<div class="cols">
+<div>
+<h3>Commandes</h3>
+<div class="codewrap"><button class="copy" type="button" data-copy="subtree">Copier</button>
+<pre id="subtree"># intégration initiale dans un produit
+git subtree add --prefix=core \
+  https://github.com/Brainz-it/brainz-core v0.1.0 --squash
+
+# montée de version, dans une PR dédiée
+git subtree pull --prefix=core \
+  https://github.com/Brainz-it/brainz-core v0.4.0 --squash \
+  -m "Bump brainz-core to v0.4.0"
+
+# pnpm-workspace.yaml du produit
+packages: ["apps/*", "plugins/*", "core/packages/*", "core/apps/*"]</pre></div>
+</div>
+<div>
+<h3>Garde-fous</h3>
+<ul>
+<li><b>Contrôle CI dans chaque produit</b> : le contenu de core/ doit être identique à un tag de brainz-core (comparaison des arbres git) ; sinon la PR est refusée.</li>
+<li><b>CODEOWNERS</b> sur core/ : seuls les mainteneurs du core approuvent une montée de version.</li>
+<li><b>Contrat versionné</b> : plugin_api et engines.brainz déjà présents dans le SDK ; une rupture incrémente la majeure.</li>
+<li><b>Historique conservé</b> : brainz-core est créé avec git subtree split depuis security-platform, pour garder l'historique des paquets.</li>
+</ul>
+</div>
+</div>
+
+<h3>Migration (sprint 0)</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Étape</th><th>Action</th><th>Critère</th></tr></thead>
+<tbody>
+<tr><td>Créer brainz-core</td><td>subtree split des paquets plugin-sdk, schema, ai, engine et du runner ; ajout de forge-core</td><td>Tests des paquets verts dans brainz-core</td></tr>
+<tr><td>Extraire l'agent</td><td>claude.ts devient packages/agent, durci avec forge-guard</td><td>Tests de l'agent et du guard verts</td></tr>
+<tr><td>Brancher Security</td><td>Remplacer packages/ et apps/runner par core/ en une PR</td><td>Toute la suite de security-platform verte, sans changement fonctionnel</td></tr>
+<tr><td>Créer brainz-forge</td><td>Squelette API, web, plugins, deploy ; core/ en subtree</td><td>CI verte, déploiement de préproduction</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="onprem"><div class="in">
+<h2>On-premise : hybride dès le MVP, installation complète en V1, sans internet en V1</h2>
+<p class="kicker">Le même code sert le SaaS et l'on-premise. Les runners se connectent vers le plan de contrôle et n'ouvrent aucun port entrant ; c'est ce qui rend le mode hybride simple.</p>
+
+<div class="scroll"><table class="stack">
+<thead><tr><th>Mode</th><th>Chez Brainz</th><th>Chez le client</th><th>IA</th><th>Version</th></tr></thead>
+<tbody>
+<tr><td>SaaS</td><td>Tout, sur DigitalOcean</td><td>Rien</td><td>Clé Brainz ou clé du client</td><td><span class="tag mvp">MVP</span></td></tr>
+<tr><td>Hybride</td><td>Console, API, base de métadonnées</td><td>Runners, sandboxes, passerelle IA, stockage des artefacts</td><td>Clé du client, Bedrock ou Vertex, depuis le réseau du client</td><td><span class="tag mvp">MVP</span></td></tr>
+<tr><td>Complet</td><td>Rien (licence et mises à jour)</td><td>Tout : console, API, Postgres, stockage, runners</td><td>Clé du client, Bedrock, Vertex ou passerelle interne</td><td><span class="tag v1">V1</span></td></tr>
+<tr><td>Sans internet</td><td>Rien</td><td>Tout, avec registre d'images et modèles locaux</td><td>Modèles open-weight ; agents à étudier, Claude Code exigeant Claude</td><td><span class="tag v1">V1</span></td></tr>
+</tbody></table></div>
+
+<div class="cols" style="margin-top:14px">
+<div>
+<h3>Hybride : ce qui sort du réseau du client</h3>
+<ul>
+<li><b>Ne sort jamais</b> : le code source, les secrets, la clé IA, les sorties des agents.</li>
+<li><b>Reste chez le client</b> : specs, plans et diffs sont écrits par le runner dans le stockage objet du client (MinIO ou S3).</li>
+<li><b>Sort</b> : métadonnées du run, hashes des artefacts, signatures, journal d'audit. La console affiche les artefacts en les lisant directement dans le stockage du client, depuis le navigateur de l'utilisateur sur son réseau.</li>
+<li>Ce découpage est à valider sur un prototype au sprint 6.</li>
+</ul>
+</div>
+<div>
+<h3>Livraison</h3>
+<ul>
+<li><b>Helm</b> pour Kubernetes (production) et <b>Docker Compose</b> pour une machine unique (POC, petites équipes), comme security-platform.</li>
+<li><b>Images signées</b> (cosign) ; le chart vérifie les signatures avant déploiement.</li>
+<li><b>Mises à jour</b> : canal stable mensuel, migrations de base automatiques et réversibles sur une version.</li>
+<li><b>Licence hors ligne</b> : fichier signé Ed25519 (organisation, nombre d'utilisateurs, échéance), vérifié localement.</li>
+<li><b>Support</b> : export de diagnostic sans code ni secret.</li>
+</ul>
+</div>
+</div>
+
+<h3>Prérequis de l'installation complète</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Élément</th><th>Prérequis</th><th>Taille de départ</th></tr></thead>
+<tbody>
+<tr><td>Orchestration</td><td>Kubernetes 1.28 ou plus, ou une VM Linux avec Docker pour Compose</td><td>3 nœuds de 4 vCPU et 16 Go</td></tr>
+<tr><td>Base</td><td>Postgres 16 avec pgvector, géré par le client ou inclus</td><td>4 vCPU, 16 Go, 200 Go</td></tr>
+<tr><td>Stockage</td><td>Compatible S3 (MinIO inclus en option)</td><td>500 Go</td></tr>
+<tr><td>Runners</td><td>Linux, Docker ; gVisor recommandé</td><td>2 runners de 8 vCPU et 32 Go</td></tr>
+<tr><td>Identité</td><td>Fournisseur OIDC du client (Entra ID, Okta, Keycloak)</td><td>–</td></tr>
+<tr><td>Clé du journal</td><td>KMS ou HSM du client (Vault transit par défaut)</td><td>–</td></tr>
+<tr><td>Sortie réseau</td><td>Fournisseur IA du client et forges Git ; rien d'autre</td><td>–</td></tr>
+</tbody></table></div>
+<p class="note">Sauvegardes et supervision restent chez le client : le chart exporte OpenTelemetry vers sa pile et fournit le runbook de sauvegarde et de restauration.</p>
+</div></section>
+
 <section class="band" id="byok"><div class="in">
 <h2>Clé du client : Brainz Forge utilise l'IA du client sans jamais exposer sa clé aux agents</h2>
 <p class="kicker">Mode « bring your own key ». Le client branche son propre accès à Claude ; Brainz Forge facture la plateforme, le fournisseur facture les tokens au client. La gouvernance reste identique : modèles autorisés, budgets et journal.</p>
@@ -982,7 +1109,7 @@ permissions:
 <tr><td>Sandbox isolée</td><td>Droplets dédiés et gVisor (spike S0)</td><td>Instances dédiées</td><td>Instances dédiées</td><td>Firecracker ou gVisor possibles</td></tr>
 <tr><td>Siège de l'hébergeur</td><td>États-Unis</td><td>France</td><td>France</td><td>États-Unis</td></tr>
 <tr><td>Simplicité pour une petite équipe</td><td>Très bonne</td><td>Bonne</td><td>Moyenne</td><td>Moyenne</td></tr>
-<tr><td>Recommandation</td><td><b>MVP SaaS</b></td><td>Option UE en V1</td><td>Option UE en V1</td><td>Si un client l'impose</td></tr>
+<tr><td>Décision</td><td><b>Retenu pour le SaaS</b></td><td>Alternative UE</td><td>Alternative UE</td><td>Si un client l'impose</td></tr>
 </tbody></table></div>
 <p class="note">Infrastructure du MVP estimée entre 500 et 900 dollars par mois : Kubernetes 3 nœuds, Postgres en haute disponibilité, 2 à 6 droplets de sandbox, stockage, load balancer. Hors coût LLM.</p>
 </div></section>
@@ -1029,16 +1156,16 @@ permissions:
 <div class="scroll"><table class="stack">
 <thead><tr><th>Sprint</th><th>Semaines</th><th>Livrable</th><th>Critère de fin</th></tr></thead>
 <tbody>
-<tr><td>S0 Cadrage et correctifs</td><td class="num">1–2</td><td>forge-core corrigé, modèle de menace, spike Claude Code en sandbox sur DigitalOcean, banc d'évaluation</td><td>Un test par contournement de la revue, tous verts</td></tr>
-<tr><td>S1 Socle</td><td class="num">3–4</td><td>Core persistant, organisations et rôles, GitHub App, préproduction</td><td>Projet créé depuis un repo, rôles serveur</td></tr>
-<tr><td>S2 Indexation</td><td class="num">5–6</td><td>Indexeur TypeScript et Java, graphe</td><td>Requêtes d'impact sur 2 repos réels</td></tr>
+<tr><td>S0 Cadrage et repos</td><td class="num">1–2</td><td>brainz-core créé (subtree split), Security branché dessus, brainz-forge créé ; spike Claude Code en sandbox sur DigitalOcean ; banc d'évaluation</td><td>Suites de Security et du core vertes ; forge-core déjà corrigé (56 tests)</td></tr>
+<tr><td>S1 Socle</td><td class="num">3–4</td><td>Gouvernance persistante dans l'API, rôles de signature, GitHub et GitLab, préproduction</td><td>Projet créé depuis un repo GitHub ou GitLab, rôles serveur</td></tr>
+<tr><td>S2 Indexation</td><td class="num">5–6</td><td>Indexeurs TypeScript, Java et Python, graphe</td><td>Requêtes d'impact sur 3 repos réels</td></tr>
 <tr><td>S3 Contexte et Scan</td><td class="num">7–8</td><td>Cartographe Claude Code, écran Contexte, G0</td><td>Scan démontré</td></tr>
 <tr><td>S4 Sandbox et portes</td><td class="num">9–10</td><td>Runner, hooks, portes, fichiers protégés</td><td>Une porte rouge bloque, une écriture hors plan est refusée</td></tr>
 <tr><td>S5 Agents et PR</td><td class="num">11–12</td><td>Rédacteur, Planificateur, Développeur, Réparateur, escalade, PR</td><td>CVE corrigée de bout en bout</td></tr>
-<tr><td>S6 Preuve et durcissement</td><td class="num">13–14</td><td>Journal signé et ancré, export, test d'intrusion</td><td>Bêta ouverte au premier partenaire</td></tr>
+<tr><td>S6 Preuve, hybride, durcissement</td><td class="num">13–14</td><td>Horodatage du journal, export, runners chez le client (hybride), test d'intrusion</td><td>Bêta ouverte au premier partenaire, en SaaS ou hybride</td></tr>
 <tr><td>V1 Greenfield</td><td class="num">15–20</td><td>Golden paths, spec produit, lots</td><td>Petite application livrée</td></tr>
-<tr><td>V1 Entreprise</td><td class="num">17–24</td><td>SSO, WebAuthn, délégation, GitLab, Python et C#</td><td>Deuxième et troisième partenaires</td></tr>
-<tr><td>V1 Souveraineté</td><td class="num">19–26</td><td>Helm on-prem, open-weight, préparation ISO 27001</td><td>Installation chez un client pilote</td></tr>
+<tr><td>V1 Entreprise</td><td class="num">17–24</td><td>SSO SAML, WebAuthn, délégation, plugin Claude Code, C#</td><td>Deuxième et troisième partenaires</td></tr>
+<tr><td>V1 Souveraineté</td><td class="num">19–26</td><td>On-premise complet (Helm, Compose), sans internet, open-weight, préparation ISO 27001</td><td>Installation complète chez un client pilote</td></tr>
 </tbody></table></div>
 
 <h3>Équipe</h3>
@@ -1077,7 +1204,7 @@ permissions:
 <script>
 {
 const rows=[
-['S0','Cadrage et correctifs',1,2,'s0'],
+['S0','Cadrage et repos',1,2,'s0'],
 ['S1 à S2','Socle et indexation',3,6,''],
 ['S3','Contexte et Scan',7,8,''],
 ['S4 à S5','Sandbox, portes, agents',9,12,''],
