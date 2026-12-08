@@ -1,0 +1,31 @@
+name: forge-core
+
+on:
+  push:
+    paths: ['forge-core/**', '.github/workflows/forge-core.yml']
+  pull_request:
+    paths: ['forge-core/**', '.github/workflows/forge-core.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: forge-core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: forge-core/package-lock.json
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Integration tests (real git repo, real test runs, Claude Code hook guard)
+        run: npm run test:integration

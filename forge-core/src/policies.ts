@@ -1,30 +1,28 @@
-import { diffScopeGate, noSecretsGate } from './gates.ts';
+import { diffScopeGate, noSecretsGate, testsRemovedGate } from './gates.ts';
 import type { Gate, Mode, Policy } from './types.ts';
 
+export const DEFAULT_PROTECTED_PATHS = ['.github/', '.gitlab-ci.yml', '.forge/', '.claude/', 'CLAUDE.md', '.semgrep.yml', '.gitleaks.toml'];
+
 /**
- * Default policies per project mode. Customers override them per project.
+ * Default policies per project mode. Customers override them per project (four-eyes change).
  *
- * Greenfield: the risk is choosing the wrong foundations, so the architect signs the spec
- * (stack, golden-path template) and the agent may write anywhere in the new repo.
- *
- * Brownfield: the risk is breaking what works, so the living spec of the existing system
- * is validated first, the change spec needs architect + tech lead, writes are bounded to
- * the plan, delivery needs security sign-off, and extra gates (existing test suite,
- * characterization) are passed in by the caller.
+ * Greenfield: the risk is wrong foundations; the architect signs the spec. Brownfield: the risk is
+ * breaking what works; the living spec is validated first, writes are bounded by the plan, the review
+ * needs security, and at least three different people sign the run.
  */
 export function defaultPolicy(mode: Mode, extraGates: Gate[] = []): Policy {
-  const base = { allowedModels: ['claude-sonnet-5-5', 'claude-opus-5-5'], separationOfDuties: true };
+  const base = {
+    allowedModels: ['claude-sonnet-5-5', 'claude-opus-5-5'],
+    separationOfDuties: true,
+    protectedPaths: [...DEFAULT_PROTECTED_PATHS],
+  };
   if (mode === 'greenfield') {
     return {
       ...base,
-      approvals: {
-        INTENT: ['product_owner'],
-        SPEC: ['architect'],
-        PLAN: ['tech_lead'],
-        REVIEW: ['tech_lead'],
-      },
-      gates: [noSecretsGate, ...extraGates],
+      approvals: { INTENT: ['product_owner'], SPEC: ['architect'], PLAN: ['tech_lead'], REVIEW: ['tech_lead'] },
+      gates: [diffScopeGate, noSecretsGate, testsRemovedGate, ...extraGates],
       maxRepairAttempts: 3,
+      minDistinctSigners: 2,
     };
   }
   return {
@@ -36,7 +34,8 @@ export function defaultPolicy(mode: Mode, extraGates: Gate[] = []): Policy {
       PLAN: ['tech_lead'],
       REVIEW: ['tech_lead', 'security'],
     },
-    gates: [diffScopeGate, noSecretsGate, ...extraGates],
+    gates: [diffScopeGate, noSecretsGate, testsRemovedGate, ...extraGates],
     maxRepairAttempts: 2,
+    minDistinctSigners: 3,
   };
 }

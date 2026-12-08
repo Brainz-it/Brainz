@@ -9,15 +9,32 @@ export type State =
   | 'EXECUTE'
   | 'VERIFY'
   | 'REPAIR'
+  | 'ESCALATED'
   | 'REVIEW'
   | 'DELIVERED'
-  | 'REJECTED';
+  | 'REJECTED'
+  | 'ABORTED';
 
-export type Role = 'product_owner' | 'architect' | 'tech_lead' | 'security' | 'agent' | 'system';
+/** Roles held by people. Agents and the platform never hold a role. */
+export type Role = 'product_owner' | 'architect' | 'tech_lead' | 'security' | 'admin';
 
-export interface Actor {
-  id: string;
-  role: Role;
+/** Who performs an action. Roles are never taken from the caller: they come from the Directory. */
+export type Actor = { kind: 'human'; id: string } | { kind: 'agent'; id: string } | { kind: 'system' };
+
+/** Server-side source of truth for organisation members and their roles. */
+export interface Directory {
+  rolesOf(userId: string): readonly Role[];
+}
+
+export type ArtefactType = 'context' | 'intent' | 'spec' | 'plan' | 'diff';
+
+export interface Artefact {
+  type: ArtefactType;
+  content: string;
+  /** diff: every path touched, computed by the sandbox (never declared by an agent). */
+  files?: string[];
+  /** diff: paths deleted by the change. */
+  deleted?: string[];
 }
 
 export interface GateResult {
@@ -32,27 +49,26 @@ export interface Gate {
   run(ctx: RunContext): GateResult | Promise<GateResult>;
 }
 
-export interface Artefact {
-  type: 'context' | 'intent' | 'spec' | 'plan' | 'diff' | 'report';
-  content: string;
-  /** Files the agent touched (for diff artefacts). */
-  files?: string[];
-}
-
 export interface RunContext {
-  runId: string;
-  mode: Mode;
-  artefacts: Partial<Record<Artefact['type'], Artefact>>;
-  /** Paths the approved plan allows the agent to modify ("." = whole repo). */
-  allowedPaths: string[];
+  readonly runId: string;
+  readonly mode: Mode;
+  readonly artefacts: Readonly<Partial<Record<ArtefactType, Readonly<Artefact>>>>;
+  /** Paths the signed plan allows the agent to modify ("." = whole repo). */
+  readonly allowedPaths: readonly string[];
+  /** Paths no plan may include (CI, gate config, agent settings...). */
+  readonly protectedPaths: readonly string[];
 }
 
 export interface Policy {
-  /** Roles required to approve leaving a given state. */
+  /** Roles whose signature is required to leave a given state. */
   approvals: Partial<Record<State, Role[]>>;
   gates: Gate[];
   maxRepairAttempts: number;
   allowedModels: string[];
-  /** If true, the actor who signed the intent cannot approve REVIEW. */
+  /** The person who signed the intent cannot sign the review. */
   separationOfDuties: boolean;
+  /** Minimum number of different people who must have signed before delivery. */
+  minDistinctSigners: number;
+  /** Path prefixes ("dir/") or exact paths no plan may include; a bare file name matches at any depth. */
+  protectedPaths: string[];
 }

@@ -177,7 +177,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 
 <header class="band hero" id="synthese">
 <div class="in">
-<p class="ver">Version 0.3 du 8 décembre 2026 : socle Brainz Security, clé du client, mode extension et plugins</p>
+<p class="ver">Version 0.3.1 du 8 décembre 2026 : socle Brainz Security, clé du client, extension, plugins ; moteur corrigé et testé</p>
 <h1>Dossier de conception Brainz Forge</h1>
 <p class="lead">Brainz Forge fait produire du code par Claude Code, avec la clé IA du client si elle le souhaite, sous un harnais de gouvernance : 8 phases, 5 portes humaines, 2 portes automatiques, et au moins deux personnes distinctes qui signent chaque run. Le MVP brownfield est livrable en 14 semaines, sprint de correction compris ; le greenfield arrive en V1.</p>
 
@@ -282,7 +282,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 <thead><tr><th>Règle</th><th>Comportement</th><th>Version</th></tr></thead>
 <tbody>
 <tr><td>Identité et rôles</td><td>Les rôles viennent du serveur (membre de l'organisation), jamais de l'appelant</td><td><span class="tag mvp">MVP</span></td></tr>
-<tr><td>Signataires distincts</td><td>Au moins 2 personnes distinctes signent un run, 3 en brownfield régulé ; une personne ne signe qu'une porte par run, sauf dérogation journalisée</td><td><span class="tag mvp">MVP</span></td></tr>
+<tr><td>Signataires distincts</td><td>Au moins 2 personnes distinctes signent un run, 3 en brownfield ; dans une même porte, une personne ne signe qu'un seul rôle</td><td><span class="tag mvp">MVP</span></td></tr>
 <tr><td>Séparation des rôles</td><td>Le signataire de l'Intent ne signe pas la revue</td><td>
 <span class="tag mvp">MVP</span></td></tr>
 <tr><td>Approbation liée au contenu</td><td>Une signature porte sur le hash de l'artefact ; tout nouvel artefact invalide les signatures et portes qui en dépendent</td><td><span class="tag mvp">MVP</span></td></tr>
@@ -1053,20 +1053,20 @@ permissions:
 </div></section>
 
 <section class="band" id="revue"><div class="in">
-<h2>Suivi de la revue : la v0.2 corrige le dossier, le code suit au sprint 0</h2>
+<h2>Suivi de la revue : dossier corrigé, moteur corrigé et couvert par 56 tests</h2>
 <p class="kicker">Points de la revue indépendante de la v0.1 et leur traitement.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Point</th><th>Constat</th><th>Dans ce dossier</th><th>Dans le code</th></tr></thead>
 <tbody>
-<tr><td>Artefacts modifiables après signature</td><td>Plan ou diff remplacés après approbation</td><td>Signature sur hash, invalidation (Spec fonctionnelle)</td><td>Sprint 0</td></tr>
-<tr><td>Rôles auto-déclarés</td><td>Une personne signait toutes les portes</td><td>Rôles serveur, signataires distincts</td><td>Sprint 0</td></tr>
-<tr><td>Transitions sans contrôle d'acteur, pas d'arrêt</td><td>Un agent pouvait rejeter ; abandon impossible</td><td>Table des transitions, abandon, escalade</td><td>Sprint 0</td></tr>
-<tr><td>Cas de gouvernance manquants</td><td>Révision, délais, dérive, politique</td><td>Règles transverses</td><td>Sprint 0 et S1</td></tr>
+<tr><td>Artefacts modifiables après signature</td><td>Plan ou diff remplacés après approbation</td><td>Signature sur hash, invalidation (Spec fonctionnelle)</td><td class="ok">Corrigé, 4 tests</td></tr>
+<tr><td>Rôles auto-déclarés</td><td>Une personne signait toutes les portes</td><td>Rôles serveur, signataires distincts</td><td class="ok">Corrigé, 3 tests</td></tr>
+<tr><td>Transitions sans contrôle d'acteur, pas d'arrêt</td><td>Un agent pouvait rejeter ; abandon impossible</td><td>Table des transitions, abandon, escalade</td><td class="ok">Corrigé, 3 tests</td></tr>
+<tr><td>Cas de gouvernance manquants</td><td>Révision, délais, dérive, politique</td><td>Règles transverses</td><td>Révision et escalade corrigées ; délais et dérive du repo au S1</td></tr>
 <tr><td>Injection d'instructions absente</td><td>Aucun modèle de menace</td><td>Section Sécurité</td><td>Sprints 4 et 6</td></tr>
 <tr><td>Périmètre incohérent</td><td>12 ou 16 semaines, greenfield flou</td><td>Périmètre unique, timeline</td><td>Sans objet</td></tr>
-<tr><td>Journal non signé, troncable</td><td>Chaîne recalculable</td><td>Tête signée et ancrée</td><td>Sprint 6</td></tr>
-<tr><td>Politique non figée</td><td>Modifiable pendant un run</td><td>Copie gelée et hashée</td><td>Sprint 0</td></tr>
-<tr><td>Portes fragiles</td><td>Chemins avec « .. », tests Java ignorés, faux positifs</td><td>Diff calculé par la sandbox</td><td>Sprint 0</td></tr>
+<tr><td>Journal non signé, troncable</td><td>Chaîne recalculable</td><td>Tête signée et ancrée</td><td class="ok">Signature corrigée, 2 tests ; horodatage tiers au S6</td></tr>
+<tr><td>Politique non figée</td><td>Modifiable pendant un run</td><td>Copie gelée et hashée</td><td class="ok">Corrigé, 1 test</td></tr>
+<tr><td>Portes fragiles</td><td>Chemins avec « .. », tests Java ignorés, faux positifs</td><td>Diff calculé par la sandbox</td><td class="ok">Corrigé, 4 tests</td></tr>
 <tr><td>Chiffres faux</td><td>Comptage des portes et des rôles, 50 fois</td><td>Corrigés</td><td>Sans objet</td></tr>
 <tr><td>Objectifs non étayés</td><td>60 % sans base</td><td>Mesure par le banc, cible fin S3</td><td>Sans objet</td></tr>
 </tbody></table></div>
