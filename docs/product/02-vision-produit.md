@@ -1,5 +1,7 @@
 # 02 — Vision produit : notre « Solario »
 
+> **Note de travail.** Le document de référence pour le périmètre, la gouvernance, l'architecture et le planning est le dossier de conception v0.2 (`docs/design/dossier-conception.html`). En cas d'écart, le dossier fait foi.
+
 *Nom de travail : **Brainz Forge**. À remplacer par la marque définitive. Ne pas reprendre les noms ni l'identité visuelle de Solario ou de Blitzy.*
 
 ## 1. Positionnement

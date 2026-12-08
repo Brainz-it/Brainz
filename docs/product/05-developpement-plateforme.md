@@ -1,5 +1,7 @@
 # 05 — Développer la plateforme : greenfield et brownfield
 
+> **Note de travail.** Le document de référence pour le périmètre, la gouvernance, l'architecture et le planning est le dossier de conception v0.2 (`docs/design/dossier-conception.html`). En cas d'écart, le dossier fait foi.
+
 ## 1. Un seul moteur, deux points d'entrée
 
 Greenfield et brownfield partagent **le même cycle gouverné** (`forge-core`). La seule différence : un projet brownfield doit d'abord **comprendre l'existant** avant qu'on accepte une demande de changement.

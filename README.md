@@ -9,7 +9,7 @@
 | [`docs/product/03-architecture.md`](docs/product/03-architecture.md) | Architecture technique, agents, modèle de données, sécurité |
 | [`docs/product/04-roadmap.md`](docs/product/04-roadmap.md) | Plan sur 12 semaines, équipe, budget |
 | [`docs/product/05-developpement-plateforme.md`](docs/product/05-developpement-plateforme.md) | Comment développer la plateforme : greenfield et brownfield, briques, sprints |
-| [`docs/design/dossier-conception.html`](docs/design/dossier-conception.html) | **Dossier de conception global** : gouvernance par phase, PRD, fonctionnalités, wireframes, architecture, décisions à valider |
+| [`docs/design/dossier-conception.html`](docs/design/dossier-conception.html) | **Dossier de conception v0.2 (référence)** : spec fonctionnelle, parcours, wireframes, design UI, architecture, harnais Claude Code et gouvernance, sécurité, conformité, exploitation, hébergement, économie, timeline |
 | [`forge-core/`](forge-core/) | Moteur : cycle de vie gouverné, harness, journal d'audit (testé) |
 | [`app/`](app/) | Console SaaS (template Open SaaS : Wasp, React, Stripe) |
 | [`blog/`](blog/) | Site, documentation et blog (Astro) |

@@ -1,5 +1,7 @@
 # 03 — Architecture technique
 
+> **Note de travail.** Le document de référence pour le périmètre, la gouvernance, l'architecture et le planning est le dossier de conception v0.2 (`docs/design/dossier-conception.html`). En cas d'écart, le dossier fait foi.
+
 ## Vue d'ensemble
 ```
 ┌──────────── Console (Wasp/React, ./app) ────────────┐   ┌── CLI `forge` ──┐
