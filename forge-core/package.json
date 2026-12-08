@@ -1,0 +1,22 @@
+{
+  "name": "forge-core",
+  "version": "0.1.0",
+  "description": "Governed lifecycle engine: state machine, governance harness, hash-chained signed audit ledger, Claude Code hook guard",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test 'test/unit/*.test.ts' 'test/integration/*.test.ts'",
+    "test:unit": "node --test 'test/unit/*.test.ts'",
+    "test:integration": "node --test 'test/integration/*.test.ts'",
+    "demo": "node src/demo.ts",
+    "typecheck": "tsc -p .",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "5.9"
+  }
+}

@@ -1,0 +1,9 @@
+from shell import *
+mods=[("<code>src/billing</code>","Facturation","TypeScript","82 %","Cœur métier, fort couplage"),("<code>src/auth</code>","Authentification","TypeScript","64 %","Sensible : sécurité"),("<code>legacy/invoice</code>","Factures","Java","31 %","Peu testé : caractérisation requise"),("<code>src/api</code>","API REST","TypeScript","71 %","Contrat public"),("<code>src/web</code>","Portail client","TypeScript (React)","58 %","Interface")]
+modc=f'{h2("Carte du dépôt")}{p("Données d\'exemple. Couverture mesurée par les tests existants.")}{table("Modules du dépôt",["Module","Rôle","Langage","Couverture","À savoir"],mods,640)}'
+facts=["Build : <code>npm run build</code> et <code>mvn package</code>","Tests : <code>npm test</code> (412 tests) et <code>mvn test</code>","Chemins protégés : <code>.github/</code>, <code>.forge/</code>, <code>CLAUDE.md</code>","Conventions : ESLint, Prettier ; Java 17"]
+fl="".join(f'<li style="padding: 8px 0; border-top: 1px solid {LINE}">{f}</li>' for f in facts)
+factc=f'{h2("Ce que Forge a compris")}<ul style="list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.5">{fl}</ul>{p("Corrigez le contexte avant de signer si un point est faux : la correction crée une nouvelle version.")}'
+right=gate_panel("G0 · Contexte","Architecte","Architecte","context.md","version 1","context",[("Architecte","bob (vous)","vous")],"Le run passe en phase Intention.","Spec.dc.html","Contexte (réindexation)","aucune","Modifier le contexte efface la signature : on signe toujours l\'artefact exact, identifié par son hash.")+history([("Version 1","produite par l\'indexation du 08/12 à 09:14"),("Dépôt","organisation/facturation-api @ main 4c1e2a9")])
+body=two(card(stepper(0,0))+card(modc)+card(factc), right)
+print(page("Contexte.dc.html","Contexte brownfield","Execution","bob","Contexte du dépôt","facturation-api · Brownfield · Phase Contexte",body,btn("Télécharger context.md",None,False),1180,LOGIC_GATE))

@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": ["Read", "Grep", "Glob", "mcp__forge__*"],
+    "deny": ["WebFetch", "WebSearch", "Bash(curl:*)", "Bash(wget:*)", "Bash(git push:*)"],
+    "disableBypassPermissionsMode": "disable"
+  },
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|WebFetch|WebSearch",
+        "hooks": [{ "type": "command", "command": "node /opt/forge/guard.ts pre" }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "*", "hooks": [{ "type": "command", "command": "node /opt/forge/guard.ts post" }] }
+    ]
+  },
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://gateway.forge.internal",
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1"
+  }
+}

@@ -1,3 +1,23 @@
+# Brainz Forge — software factory IA gouvernée
+
+> Nom de travail. Projet : lancer notre propre plateforme dans la lignée de Solario (gouvernance, audit) et de Blitzy (autonomie sur gros code existant), pour le mid-market européen.
+
+| Dossier | Contenu |
+|---|---|
+| [`docs/product/01-analyse-concurrentielle.md`](docs/product/01-analyse-concurrentielle.md) | Analyse de Solario et de Blitzy, comparaison, enseignements |
+| [`docs/product/02-vision-produit.md`](docs/product/02-vision-produit.md) | Positionnement, ICP, MVP, pricing, go-to-market, risques |
+| [`docs/product/03-architecture.md`](docs/product/03-architecture.md) | Architecture technique, agents, modèle de données, sécurité |
+| [`docs/product/04-roadmap.md`](docs/product/04-roadmap.md) | Plan sur 12 semaines, équipe, budget |
+| [`docs/product/05-developpement-plateforme.md`](docs/product/05-developpement-plateforme.md) | Comment développer la plateforme : greenfield et brownfield, briques, sprints |
+| [`docs/design/dossier-conception.html`](docs/design/dossier-conception.html) | **Dossier de conception v0.2 (référence)** : spec fonctionnelle, parcours, wireframes, design UI, architecture, harnais Claude Code et gouvernance, sécurité, conformité, exploitation, hébergement, économie, timeline |
+| [`forge-core/`](forge-core/) | Prototype du moteur de gouvernance. Désormais maintenu dans `Brainz-it/brainz-core` (`packages/governance`) |
+| `Brainz-it/brainz-core` (privé) | Code commun Security et Forge : plugin-sdk, schema, ai, agent, governance, runner |
+| `Brainz-it/brainz-forge` (privé) | Produit Brainz Forge, avec `core/` intégré par git subtree |
+| [`app/`](app/) | Console SaaS (template Open SaaS : Wasp, React, Stripe) |
+| [`blog/`](blog/) | Site, documentation et blog (Astro) |
+
+---
+
 ## Welcome to your new SaaS App! 🎉
 <a href="https://www.producthunt.com/posts/open-saas?utm_source=badge-featured&utm_medium=badge&utm_souce=badge-open&#0045;saas" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=436467&theme=light" alt="Open&#0032;SaaS - Open&#0045;source&#0032;&#0038;&#0032;100&#0037;&#0032;free&#0032;React&#0032;&#0038;&#0032;Node&#0046;js&#0032;SaaS&#0032;starter&#0033; | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
 
