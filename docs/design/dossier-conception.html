@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dossier de conception Brainz Forge</title>
-<meta name="claude:search" content="Dossier de conception complet d'une software factory IA gouvernée : spécification fonctionnelle, parcours et wireframes, design UI, architecture avec Claude Code comme harnais de développement, harnais de gouvernance, sécurité, conformité, dossier d'exploitation, hébergement et timeline projet. Document technique avec un bandeau vert et une ligne de phases façon plan de transport. Aussi appelé design doc, cahier des charges, dossier d'architecture.">
+<meta name="claude:search" content="Dossier de conception complet d'une software factory IA gouvernée : spécification fonctionnelle, parcours et wireframes, design UI, architecture avec Claude Code comme harnais de développement, clé IA du client, mode extension, plugins, harnais de gouvernance, sécurité, conformité, dossier d'exploitation, hébergement et timeline projet. Document technique avec un bandeau vert et une ligne de phases façon plan de transport. Aussi appelé design doc, cahier des charges, dossier d'architecture.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -177,9 +177,9 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 
 <header class="band hero" id="synthese">
 <div class="in">
-<p class="ver">Version 0.2 du 8 décembre 2026, intègre la revue indépendante de la v0.1</p>
+<p class="ver">Version 0.3 du 8 décembre 2026 : socle Brainz Security, clé du client, mode extension et plugins</p>
 <h1>Dossier de conception Brainz Forge</h1>
-<p class="lead">Brainz Forge fait produire du code par Claude Code sous un harnais de gouvernance : 8 phases, 5 portes humaines, 2 portes automatiques, et au moins deux personnes distinctes qui signent chaque run. Le MVP brownfield est livrable en 14 semaines, sprint de correction compris ; le greenfield arrive en V1.</p>
+<p class="lead">Brainz Forge fait produire du code par Claude Code, avec la clé IA du client si elle le souhaite, sous un harnais de gouvernance : 8 phases, 5 portes humaines, 2 portes automatiques, et au moins deux personnes distinctes qui signent chaque run. Le MVP brownfield est livrable en 14 semaines, sprint de correction compris ; le greenfield arrive en V1.</p>
 
 <div class="rail" role="img" aria-label="Cycle de vie gouverné : Contexte (brownfield), Intent, Spec, Plan, Exécution, Vérification avec boucle de réparation, Revue, Livraison, chacun avec sa porte et ses signataires">
 <div class="st bf"><div class="dot"></div><b>Contexte</b><div class="what">Brownfield : carte du code et spec vivante</div><span class="gate">G0 humaine</span><div class="who">Architecte</div></div>
@@ -202,11 +202,11 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 </header>
 
 <nav class="scroll" aria-label="Sections">
-<a href="#decisions">Décisions</a><a href="#spec">Spec fonctionnelle</a><a href="#parcours">Parcours</a><a href="#wireframes">Wireframes</a><a href="#design">Design UI</a><a href="#architecture">Architecture</a><a href="#harness">Harnais</a><a href="#securite">Sécurité</a><a href="#conformite">Conformité</a><a href="#exploitation">Exploitation</a><a href="#hebergement">Hébergement</a><a href="#economie">Économie</a><a href="#timeline">Timeline</a><a href="#revue">Suivi de la revue</a>
+<a href="#decisions">Décisions</a><a href="#spec">Spec fonctionnelle</a><a href="#parcours">Parcours</a><a href="#wireframes">Wireframes</a><a href="#design">Design UI</a><a href="#architecture">Architecture</a><a href="#harness">Harnais</a><a href="#socle">Socle commun</a><a href="#byok">Clé du client</a><a href="#extension">Extension</a><a href="#plugins">Plugins</a><a href="#securite">Sécurité</a><a href="#conformite">Conformité</a><a href="#exploitation">Exploitation</a><a href="#hebergement">Hébergement</a><a href="#economie">Économie</a><a href="#timeline">Timeline</a><a href="#revue">Suivi de la revue</a>
 </nav>
 
 <section class="band" id="decisions"><div class="in">
-<h2>Trois décisions prises, six encore à trancher avant le sprint 0</h2>
+<h2>Quatre décisions prises, huit encore à trancher avant le sprint 0</h2>
 <p class="kicker">Les décisions prises le 8 décembre sont intégrées partout dans ce dossier. Pour les autres, la recommandation est celle sur laquelle le dossier est construit.</p>
 <div class="scroll"><table class="stack dec">
 <thead><tr><th>Sujet</th><th>Statut</th><th>Choix ou recommandation</th><th>Pourquoi</th></tr></thead>
@@ -214,10 +214,13 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 <tr><td>Nom du produit</td><td><span class="tag mvp">Décidé</span></td><td>Brainz Forge</td><td>Validé le 8 décembre</td></tr>
 <tr><td>Harnais de développement</td><td><span class="tag mvp">Décidé</span></td><td>Claude Code par défaut</td><td>Mode headless, hooks, permissions gérées, MCP et télémétrie : tout ce qu'il faut pour l'encadrer</td></tr>
 <tr><td>Hébergeurs étudiés</td><td><span class="tag mvp">Décidé</span></td><td>DigitalOcean ajouté à Scaleway, OVH et AWS Paris</td><td>Voir la comparaison dans la section Hébergement</td></tr>
+<tr><td>Socle technique</td><td><span class="tag v1">À trancher</span></td><td>Réutiliser la plateforme Brainz Security (NestJS, React, runners, plugins)</td><td>Évite une seconde plateforme ; remplace le template Wasp</td></tr>
+<tr><td>IA du client</td><td><span class="tag mvp">Décidé</span></td><td>Mode clé du client disponible dès le MVP</td><td>Anthropic, Bedrock, Vertex ; la clé n'entre jamais dans la sandbox</td></tr>
+<tr><td>Mode extension</td><td><span class="tag v1">À trancher</span></td><td>GitHub App avec statut requis au MVP, plugin Claude Code en V1</td><td>La garantie vient du contrôle au merge</td></tr>
 <tr><td>Hébergeur du MVP SaaS</td><td><span class="tag v1">À trancher</span></td><td>DigitalOcean (Amsterdam ou Francfort)</td><td>Simple, peu coûteux, pgvector géré ; offre européenne ou on-prem pour les clients régulés</td></tr>
-<tr><td>Harnais de gouvernance</td><td><span class="tag v1">À trancher</span></td><td>Construire le cœur (forge-core), réutiliser Cedar, Temporal, hooks Claude Code et un ancrage externe</td><td>Le cycle de bout en bout n'existe nulle part ; les briques autour existent</td></tr>
+<tr><td>Harnais de gouvernance</td><td><span class="tag v1">À trancher</span></td><td>Construire le cœur (forge-core) dans le socle Brainz, réutiliser Cedar, hooks Claude Code et un ancrage externe</td><td>Le cycle de bout en bout n'existe nulle part ; les briques autour existent</td></tr>
 <tr><td>Forge Git au MVP</td><td><span class="tag v1">À trancher</span></td><td>GitHub seul</td><td>GitLab en V1</td></tr>
-<tr><td>Orchestrateur</td><td><span class="tag v1">À trancher</span></td><td>Temporal (Temporal Cloud au MVP)</td><td>Des runs qui attendent des humains pendant des jours</td></tr>
+<tr><td>Orchestrateur</td><td><span class="tag v1">À trancher</span></td><td>Celui du socle Brainz (Postgres) ; Temporal seulement si besoin</td><td>Il gère déjà approbations, reprises et baux ; une brique de moins à opérer</td></tr>
 <tr><td>Langages indexés au MVP</td><td><span class="tag v1">À trancher</span></td><td>TypeScript et Java</td><td>Python et C# en V1</td></tr>
 <tr><td>Isolation de la sandbox</td><td><span class="tag v1">À trancher</span></td><td>Droplets dédiés avec gVisor, validé par un spike en S0</td><td>Le support de gVisor sur le Kubernetes géré de DigitalOcean n'est pas confirmé</td></tr>
 </tbody></table></div>
@@ -570,7 +573,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 <path class="ar" d="M850 183H878" marker-end="url(#ah)"/>
 <rect class="bx" x="880" y="150" width="110" height="66" rx="6"/><text class="t" x="935" y="176" text-anchor="middle">Ancrage</text><text class="s" x="935" y="194" text-anchor="middle">TSA ou Rekor</text>
 <path class="ar" d="M500 226V266" marker-end="url(#ah)"/><text x="508" y="250">étape de workflow</text>
-<rect class="bx" x="390" y="268" width="220" height="48" rx="6"/><text class="t" x="500" y="289" text-anchor="middle">Orchestrateur Temporal</text><text class="s" x="500" y="305" text-anchor="middle">attentes humaines, reprises</text>
+<rect class="bx" x="390" y="268" width="220" height="48" rx="6"/><text class="t" x="500" y="289" text-anchor="middle">Orchestrateur et runners</text><text class="s" x="500" y="305" text-anchor="middle">attentes humaines, reprises</text>
 <path class="ar" d="M800 226V266" marker-end="url(#ah)"/><text x="808" y="250">PR, statut requis</text>
 <rect class="bx" x="700" y="268" width="200" height="48" rx="6"/><text class="t" x="800" y="289" text-anchor="middle">GitHub App</text><text class="s" x="800" y="305" text-anchor="middle">jeton court, par branche</text>
 <path class="ar" d="M500 316V362" marker-end="url(#ah)"/><text x="508" y="344">lance claude -p</text>
@@ -591,7 +594,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 <rect class="bx" x="810" y="462" width="180" height="48" rx="6"/><text class="t" x="900" y="483" text-anchor="middle">Artefacts</text><text class="s" x="900" y="499" text-anchor="middle">Spaces S3, versionné</text>
 </svg>
 </div>
-<figcaption>Flèche corail : contrôle de gouvernance à chaque outil appelé par Claude Code. La passerelle détient la clé API ; la sandbox ne voit qu'une URL de base interne.</figcaption>
+<figcaption>Flèche corail : contrôle de gouvernance à chaque outil appelé par Claude Code. La passerelle détient la clé, celle de Brainz ou celle du client ; la sandbox ne voit qu'une URL de base interne.</figcaption>
 </figure>
 
 <div class="cols" style="margin-top:24px">
@@ -600,10 +603,10 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 <div class="scroll"><table class="stack">
 <thead><tr><th>Composant</th><th>Technologie</th><th>Rôle</th></tr></thead>
 <tbody>
-<tr><td>Console</td><td>Wasp, React, Prisma (déjà dans le repo)</td><td>UI, auth ; organisations et rôles à ajouter</td></tr>
+<tr><td>Console</td><td>React, sur l'API NestJS du socle Brainz Security</td><td>UI ; rôles de signature à ajouter</td></tr>
 <tr><td>Core</td><td>TypeScript, Node 22, Postgres</td><td>forge-core persistant, API, harnais</td></tr>
 <tr><td>Politiques</td><td>Cedar</td><td>Qui peut signer, transiter, modifier</td></tr>
-<tr><td>Orchestrateur</td><td>Temporal Cloud</td><td>Workflows longs, attentes humaines</td></tr>
+<tr><td>Orchestrateur</td><td>Orchestrateur du socle (Postgres) ; Temporal si les attentes longues l'exigent</td><td>Workflows longs, attentes humaines</td></tr>
 <tr><td>Harnais de dev</td><td>Claude Code headless</td><td>Agents Cartographe, Rédacteur, Planificateur, Développeur, Réparateur</td></tr>
 <tr><td>Passerelle</td><td>Proxy compatible API Anthropic</td><td>Clé, liste blanche, budget, journal</td></tr>
 <tr><td>Graphe</td><td>tree-sitter, puis analyse sémantique Java (types, injection Spring)</td><td>Impact, spec vivante</td></tr>
@@ -696,12 +699,184 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 <tr><td>Cycle de vie de bout en bout, signatures sur hash, signataires distincts</td><td>Rien de complet ; les plateformes concurrentes le gardent fermé</td><td>Construire : forge-core, c'est le différenciateur</td></tr>
 <tr><td>Évaluation des règles (qui peut quoi)</td><td>Cedar, OPA (Rego)</td><td>Réutiliser Cedar : lisible, analysable, adapté aux rôles</td></tr>
 <tr><td>Contrôle des outils de l'agent</td><td>Hooks et settings gérés de Claude Code ; Agent Governance Toolkit de Microsoft (open source)</td><td>Natif Claude Code au MVP ; évaluer le toolkit en V1</td></tr>
-<tr><td>Attente humaine durable</td><td>Temporal</td><td>Réutiliser</td></tr>
+<tr><td>Attente humaine durable</td><td>Orchestrateur du socle Brainz, Temporal</td><td>Réutiliser l'orchestrateur du socle</td></tr>
 <tr><td>Preuve infalsifiable</td><td>Horodatage RFC 3161, Sigstore Rekor, attestations in-toto</td><td>Signer la tête du journal et l'horodater au MVP ; attestation in-toto jointe à la PR en V1</td></tr>
 <tr><td>Contrôle au merge</td><td>Règles de branche GitHub, statut requis</td><td>Réutiliser : statut brainz-forge/governance obligatoire</td></tr>
 <tr><td>Portes</td><td>Semgrep, gitleaks, outils de build</td><td>Réutiliser, avec une configuration épinglée par Brainz Forge</td></tr>
 <tr><td>Observabilité</td><td>OpenTelemetry</td><td>Réutiliser</td></tr>
 </tbody></table></div>
+</div></section>
+
+<section class="band" id="socle"><div class="in">
+<h2>Socle commun : Brainz Forge s'appuie sur la plateforme de Brainz Security</h2>
+<p class="kicker">Brainz Security Platform a déjà un plan de contrôle, des runners qui tirent le travail, un système de plugins, la connexion IA du client et Claude Code confiné. Brainz Forge réutilise ce socle et y ajoute son harnais de gouvernance, au lieu de reconstruire une seconde plateforme.</p>
+<div class="cols">
+<div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Brique</th><th>Déjà dans Brainz Security</th><th>Usage dans Brainz Forge</th></tr></thead>
+<tbody>
+<tr><td>Plan de contrôle</td><td>API NestJS, Postgres, file de jobs SKIP LOCKED, outbox</td><td>Repris ; forge-core devient un contexte métier de l'API</td></tr>
+<tr><td>Runners</td><td>Connexion sortante uniquement, conteneur jetable par étape, labels, cibles</td><td>Exécutent Claude Code et les portes ; cibles DigitalOcean, client, on-prem</td></tr>
+<tr><td>Plugins</td><td>plugin.yml, SDK, hôte, instances par tenant, audit, santé</td><td>Même contrat, nouvelles sortes (voir Plugins)</td></tr>
+<tr><td>IA du client</td><td>Anthropic, Bedrock, Vertex, compatible OpenAI</td><td>Base du mode « clé du client »</td></tr>
+<tr><td>Agent</td><td>Claude Agent SDK, outils autorisés, dontAsk, aucun réglage du repo chargé, budget</td><td>Repris et durci : hooks vers forge-core, écriture bornée au plan signé</td></tr>
+<tr><td>Identité</td><td>OIDC en plugin, rôles, sessions, jetons hachés</td><td>Repris ; ajout des rôles de signature et de WebAuthn</td></tr>
+<tr><td>Architecture</td><td>Hexagonale, règle de dépendance testée</td><td>Même règle pour le contexte gouvernance</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>Conséquences</h3>
+<ul>
+<li><b>Une famille de produits</b> : Brainz Security détecte et corrige les vulnérabilités, Brainz Forge gouverne tout changement de code produit par IA. Un client peut faire passer les corrections de Security par les portes de Forge.</li>
+<li><b>Une seule pile</b> : NestJS et React, comme Security. Le template Wasp du repo Brainz n'est plus nécessaire pour la console.</li>
+<li><b>Moins de travail au MVP</b> : runners, plugins, chiffrement des secrets, OIDC et IA du client existent ; les sprints 1 et 4 se raccourcissent.</li>
+<li><b>À reprendre de Security</b> avant le multi-tenant : sécurité au niveau des lignes, rotation de la clé maîtresse, proxy de sortie par étape, signature des images d'actions.</li>
+</ul>
+<p class="note">Organisation proposée : extraire plugin-sdk, ai, schema et le runner en paquets partagés « Brainz Core », utilisés par les deux produits.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="byok"><div class="in">
+<h2>Clé du client : Brainz Forge utilise l'IA du client sans jamais exposer sa clé aux agents</h2>
+<p class="kicker">Mode « bring your own key ». Le client branche son propre accès à Claude ; Brainz Forge facture la plateforme, le fournisseur facture les tokens au client. La gouvernance reste identique : modèles autorisés, budgets et journal.</p>
+
+<div class="scroll"><table class="stack">
+<thead><tr><th>Mode</th><th>Qui paie les tokens</th><th>Où est l'identifiant</th><th>Agents Claude Code</th><th>Pour qui</th></tr></thead>
+<tbody>
+<tr><td>Géré par Brainz</td><td>Brainz, refacturé dans l'offre</td><td>Coffre de Brainz</td><td>Oui</td><td>Scan gratuit, offre Team</td></tr>
+<tr><td>Clé API du client</td><td>Le client</td><td>Chiffrée chez Brainz, déchiffrée au moment du job</td><td>Oui</td><td>Clients qui ont déjà un contrat Anthropic</td></tr>
+<tr><td>Cloud du client (Bedrock, Vertex)</td><td>Le client, sur sa facture cloud</td><td>Aucun chez Brainz : identité du runner (rôle IAM, compte de service)</td><td>Oui</td><td>Grands comptes avec contrats cloud, données restant dans leur cloud</td></tr>
+<tr><td>Passerelle du client</td><td>Le client</td><td>Dans la passerelle du client ; Brainz ne connaît que son URL</td><td>Oui, si la passerelle parle l'API Anthropic</td><td>Clients avec une passerelle LLM d'entreprise</td></tr>
+<tr><td>Compatible OpenAI (vLLM, Ollama, Mistral)</td><td>Le client</td><td>Clé facultative, chiffrée</td><td>Non : appels structurés seulement</td><td>Résumés et tri ; agents en V1 selon l'étude open-weight</td></tr>
+</tbody></table></div>
+
+<h3>Chemin de la clé</h3>
+<ol class="flow">
+<li><b>Saisie</b>L'admin crée une connexion IA dans la console ; la valeur n'est plus jamais affichée</li>
+<li><b>Stockage</b>Chiffrement par enveloppe : clé de données AES-256-GCM, elle-même chiffrée par une clé maîtresse dans un KMS</li>
+<li><b>Test</b>Appel de santé et liste des modèles accessibles, confrontée à la politique</li>
+<li><b>Prise du job</b>Le runner reçoit la clé déchiffrée, en mémoire, seulement pour ce job</li>
+<li><b>Passerelle</b>Un conteneur passerelle, à côté de la sandbox, détient la clé et applique modèles et budget</li>
+<li class="g"><b>Sandbox</b>Claude Code ne voit qu'une URL interne : pas de clé dans son environnement ni sur disque</li>
+<li><b>Journal</b>Connexion, modèle, tokens et coût de chaque appel, rattachés au run</li>
+</ol>
+
+<div class="cols">
+<div>
+<h3>Règles</h3>
+<ul>
+<li>Une connexion IA appartient à une organisation ; un projet choisit une connexion, la politique fixe les modèles permis.</li>
+<li>Une connexion modifiée ou tournée crée une révision ; les runs en cours gardent l'ancienne jusqu'à leur fin, puis elle est détruite.</li>
+<li>Révocation immédiate : les runs qui l'utilisent passent en pause.</li>
+<li>Le coût est suivi en tokens et en euros même quand le client paie le fournisseur : les budgets de run s'appliquent toujours.</li>
+<li>Avec Bedrock ou Vertex, le runner tourne dans le cloud du client (cible dédiée) ; aucun identifiant ne transite par Brainz.</li>
+</ul>
+</div>
+<div>
+<h3>Réglage de Claude Code selon le mode</h3>
+<div class="codewrap"><button class="copy" type="button" data-copy="byokenv">Copier</button>
+<pre id="byokenv"># Dans la sandbox, quel que soit le mode :
+ANTHROPIC_BASE_URL=http://gateway.forge.internal
+
+# Dans le conteneur passerelle, selon la connexion :
+# clé API du client
+UPSTREAM=https://api.anthropic.com  API_KEY=(déchiffrée au job)
+# cloud du client
+UPSTREAM=bedrock  AWS_REGION=eu-west-3   (rôle IAM du runner)
+UPSTREAM=vertex   CLOUD_ML_REGION=europe-west1  (compte de service)
+# passerelle du client
+UPSTREAM=https://llm.client.example</pre></div>
+<p class="note">Variante plus simple au MVP : Claude Code appelle directement Bedrock ou Vertex depuis un runner du client, avec ses variables natives ; la passerelle reste nécessaire pour la clé API.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="extension"><div class="in">
+<h2>Mode extension : la gouvernance de Forge là où l'équipe travaille déjà</h2>
+<p class="kicker">En plus de la plateforme, Brainz Forge s'installe comme une extension d'outils existants. Le niveau de preuve dépend de l'endroit où le code est produit : il est toujours indiqué dans le journal.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Surface</th><th>Ce que fait Forge</th><th>Qui exécute l'agent</th><th>Niveau de preuve</th><th>Version</th></tr></thead>
+<tbody>
+<tr><td>Plateforme (runs gérés)</td><td>Cycle complet, sandbox, portes, signatures</td><td>Runner Brainz ou du client</td><td><b>Vérifié</b> : environnement maîtrisé, diff calculé</td><td><span class="tag mvp">MVP</span></td></tr>
+<tr><td>Plugin Claude Code</td><td>Commandes /forge:intent, /forge:plan, /forge:submit ; hooks qui vérifient le périmètre et journalisent ; serveur MCP forge</td><td>Le Claude Code du développeur, avec son abonnement ou sa clé</td><td><b>Déclaré</b> : poste non maîtrisé ; les portes sont rejouées en sandbox avant la revue</td><td><span class="tag v1">V1</span></td></tr>
+<tr><td>GitHub App et statut requis</td><td>Toute PR, humaine ou IA, doit porter un dossier Forge valide pour être mergée</td><td>Aucun : contrôle au merge</td><td><b>Contrôlé</b> : portes rejouées, signatures exigées</td><td><span class="tag mvp">MVP</span></td></tr>
+<tr><td>GitHub Actions</td><td>Action brainz-forge/verify dans la CI du client</td><td>CI du client</td><td>Contrôlé</td><td><span class="tag v1">V1</span></td></tr>
+<tr><td>Brainz Security</td><td>L'étape d'approbation d'un pipeline Security devient une porte Forge</td><td>Runners Brainz</td><td>Vérifié</td><td><span class="tag v1">V1</span></td></tr>
+<tr><td>IDE (VS Code, JetBrains)</td><td>Signer, voir la porte en cours, ouvrir le dossier</td><td>Aucun</td><td>Sans objet</td><td><span class="tag v2">V2</span></td></tr>
+</tbody></table></div>
+
+<div class="cols" style="margin-top:14px">
+<div>
+<h3>Plugin Claude Code « brainz-forge »</h3>
+<ul>
+<li><b>Commandes</b> : créer une Intent depuis le terminal, demander la signature du plan, soumettre le diff à la vérification.</li>
+<li><b>Hooks</b> : PreToolUse interroge l'API Forge (fichier dans le périmètre signé ?) ; PostToolUse et Stop envoient les événements.</li>
+<li><b>Serveur MCP</b> : lecture de la spec vivante et du graphe de code depuis le poste.</li>
+<li><b>Signatures</b> : toujours dans la console ou par WebAuthn, jamais depuis le terminal de l'agent.</li>
+</ul>
+</div>
+<div>
+<h3>Limite assumée</h3>
+<p>Sur un poste de développeur, rien n'empêche de désactiver le plugin. Le mode extension sert l'adoption et la traçabilité ; la garantie vient du contrôle au merge : sans dossier Forge valide et portes rejouées en sandbox, la PR ne passe pas.</p>
+<p class="note">C'est aussi la porte d'entrée commerciale la plus légère : une équipe qui utilise déjà Claude Code installe le plugin et la GitHub App, sans migrer son outillage.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="plugins"><div class="in">
+<h2>Plugins : le cœur décide, un plugin n'est qu'un adaptateur</h2>
+<p class="kicker">Même contrat que Brainz Security : un paquet avec un manifeste plugin.yml, des contributions typées, des permissions déclarées, une configuration par tenant, et tous les appels passés par l'hôte de plugins. Aucun plugin ne signe une porte ni ne déclenche une transition.</p>
+
+<div class="scroll"><table class="stack">
+<thead><tr><th>Sorte</th><th>Rôle</th><th>S'exécute</th><th>Premiers plugins</th><th>Version</th></tr></thead>
+<tbody>
+<tr><td>scm <span class="tag v2">existant</span></td><td>Clonage, webhooks, PR, statut requis</td><td>API et runner</td><td>GitHub ; GitLab</td><td><span class="tag mvp">MVP</span> <span class="tag v1">V1</span></td></tr>
+<tr><td>issue-tracker <span class="tag v2">existant</span></td><td>Source d'Intent, retour d'état</td><td>API</td><td>GitHub Issues ; Jira, Linear</td><td><span class="tag mvp">MVP</span> <span class="tag v1">V1</span></td></tr>
+<tr><td>auth <span class="tag v2">existant</span></td><td>Identité, rôles</td><td>API</td><td>OIDC ; SAML</td><td><span class="tag mvp">MVP</span> <span class="tag v1">V1</span></td></tr>
+<tr><td>ai-provider <span class="tag v2">existant</span></td><td>Connexions IA, mode clé du client</td><td>Runner (passerelle)</td><td>Anthropic, Bedrock, Vertex ; compatible OpenAI</td><td><span class="tag mvp">MVP</span></td></tr>
+<tr><td>runner-provisioner <span class="tag v2">existant</span></td><td>Cibles d'exécution</td><td>API</td><td>Pool statique ; droplets DigitalOcean éphémères ; Kubernetes</td><td><span class="tag mvp">MVP</span> <span class="tag v1">V1</span></td></tr>
+<tr><td>dev-harness <span class="tag new">nouveau</span></td><td>Agent qui produit le code</td><td>Runner</td><td>Claude Code (défaut)</td><td><span class="tag mvp">MVP</span></td></tr>
+<tr><td>gate <span class="tag new">nouveau</span></td><td>Contrôle déterministe : renvoie un résultat, le cœur décide</td><td>Runner</td><td>Build et tests, Semgrep, gitleaks, tests supprimés ; licences, couverture</td><td><span class="tag mvp">MVP</span> <span class="tag v1">V1</span></td></tr>
+<tr><td>indexer <span class="tag new">nouveau</span></td><td>Graphe de code par langage</td><td>Runner</td><td>TypeScript, Java ; Python, C#</td><td><span class="tag mvp">MVP</span> <span class="tag v1">V1</span></td></tr>
+<tr><td>policy-pack <span class="tag new">nouveau</span></td><td>Politiques Cedar prêtes à l'emploi</td><td>API, sans réseau</td><td>Brownfield standard, brownfield régulé ; DORA, secteur public</td><td><span class="tag mvp">MVP</span> <span class="tag v1">V1</span></td></tr>
+<tr><td>golden-path <span class="tag new">nouveau</span></td><td>Templates greenfield</td><td>Runner</td><td>2 stacks au départ</td><td><span class="tag v1">V1</span></td></tr>
+<tr><td>evidence-exporter <span class="tag new">nouveau</span></td><td>Dossier de preuve vers d'autres formats ou outils</td><td>API</td><td>PDF, JSON ; attestation in-toto, outils GRC</td><td><span class="tag mvp">MVP</span> <span class="tag v1">V1</span></td></tr>
+<tr><td>notifier, secret-store <span class="tag v2">existant</span></td><td>Alertes de signature, coffres externes</td><td>API</td><td>Slack, Teams, e-mail ; Vault</td><td><span class="tag v1">V1</span></td></tr>
+</tbody></table></div>
+
+<div class="cols" style="margin-top:14px">
+<div>
+<h3>Exemple : une porte en plugin</h3>
+<div class="codewrap"><button class="copy" type="button" data-copy="gateyml">Copier</button>
+<pre id="gateyml">id: gate-semgrep
+name: Semgrep
+version: 1.0.0
+plugin_api: ^1.0.0
+engines: { brainz: ">=0.3.0 <1.0.0" }
+publisher: brainz
+description: Analyse statique du diff, bloquante au-delà d'un seuil.
+contributes:
+  - { kind: gate, id: semgrep }
+actions: [actions/scan]
+config:
+  severity_threshold: { type: string, enum: [ERROR, WARNING], default: ERROR }
+  rulesets: { type: array, items: string, default: [p/default] }
+permissions:
+  network: []          # règles embarquées dans l'image, aucun réseau
+  scopes: [runs:read]</pre></div>
+</div>
+<div>
+<h3>Gouvernance des plugins</h3>
+<ul>
+<li><b>Le cœur décide</b> : une porte en plugin renvoie un résultat ; c'est forge-core qui bloque ou laisse passer.</li>
+<li><b>Version figée</b> : la version et l'empreinte de chaque plugin utilisé sont copiées dans la politique du run et dans le journal.</li>
+<li><b>Permissions</b> : affichées à l'activation ; toute nouvelle permission lors d'une montée de version est approuvée par la sécurité.</li>
+<li><b>Code tiers</b> : pas avant l'exécution hors processus et la signature Sigstore (V2), comme dans Brainz Security.</li>
+<li><b>Tests de contrat</b> : chaque sorte nouvelle a son kit (gateContract, devHarnessContract), comme les sortes existantes.</li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section class="band" id="securite"><div class="in">
@@ -751,7 +926,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 <tbody>
 <tr><td>Environnements</td><td>Local (Docker Compose), préproduction, production</td></tr>
 <tr><td>Région</td><td>Amsterdam ou Francfort, selon les services disponibles</td></tr>
-<tr><td>Applicatif</td><td>Kubernetes géré : console, Core, workers Temporal, passerelle</td></tr>
+<tr><td>Applicatif</td><td>Kubernetes géré : console, API et Core, runners, passerelle</td></tr>
 <tr><td>Base</td><td>Postgres géré en haute disponibilité, pgvector activé</td></tr>
 <tr><td>Fichiers</td><td>Spaces (compatible S3), versionné</td></tr>
 <tr><td>Sandboxes</td><td>Groupe de droplets dédiés, créés et détruits par le Runner</td></tr>
@@ -809,7 +984,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 <tr><td>Simplicité pour une petite équipe</td><td>Très bonne</td><td>Bonne</td><td>Moyenne</td><td>Moyenne</td></tr>
 <tr><td>Recommandation</td><td><b>MVP SaaS</b></td><td>Option UE en V1</td><td>Option UE en V1</td><td>Si un client l'impose</td></tr>
 </tbody></table></div>
-<p class="note">Infrastructure du MVP estimée entre 500 et 900 dollars par mois : Kubernetes 3 nœuds, Postgres en haute disponibilité, 2 à 6 droplets de sandbox, stockage, load balancer. Hors coût LLM et Temporal Cloud.</p>
+<p class="note">Infrastructure du MVP estimée entre 500 et 900 dollars par mois : Kubernetes 3 nœuds, Postgres en haute disponibilité, 2 à 6 droplets de sandbox, stockage, load balancer. Hors coût LLM.</p>
 </div></section>
 
 <section class="band" id="economie"><div class="in">
@@ -829,6 +1004,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted)}
 <ul>
 <li>Le coût d'un run est la somme des tokens par agent ; le banc donne un coût médian par type de run (Scan, CVE, petite fonctionnalité).</li>
 <li>Règle de prix : le plafond LLM inclus ne dépasse pas 25 % du prix de l'offre.</li>
+<li>Avec la clé du client, pas de plafond LLM inclus : l'offre se réduit au prix de la plateforme (remise d'environ 20 % à fixer après mesure), et la marge de Brainz ne dépend plus du coût des tokens.</li>
 <li>Comparaison corrigée : l'offre Team coûte environ 18 k€ par an, soit environ 14 fois moins que l'entrée à 250 k$ par an de Blitzy publiée sur une marketplace, et non 50 fois.</li>
 <li>Les prix de Solario ne sont pas publics ; aucun chiffre ne leur est attribué.</li>
 </ul>
