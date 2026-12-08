@@ -4,4 +4,4 @@
 */.DS_Store
 */node_modules
 */migrations
-.DS_Store
+.DS_Store__pycache__/
