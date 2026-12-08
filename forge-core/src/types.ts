@@ -1,4 +1,8 @@
+/** greenfield: new product from an intent. brownfield: change to an existing codebase. */
+export type Mode = 'greenfield' | 'brownfield';
+
 export type State =
+  | 'CONTEXT'
   | 'INTENT'
   | 'SPEC'
   | 'PLAN'
@@ -29,7 +33,7 @@ export interface Gate {
 }
 
 export interface Artefact {
-  type: 'intent' | 'spec' | 'plan' | 'diff' | 'report';
+  type: 'context' | 'intent' | 'spec' | 'plan' | 'diff' | 'report';
   content: string;
   /** Files the agent touched (for diff artefacts). */
   files?: string[];
@@ -37,8 +41,9 @@ export interface Artefact {
 
 export interface RunContext {
   runId: string;
+  mode: Mode;
   artefacts: Partial<Record<Artefact['type'], Artefact>>;
-  /** Paths the approved plan allows the agent to modify. */
+  /** Paths the approved plan allows the agent to modify ("." = whole repo). */
   allowedPaths: string[];
 }
 

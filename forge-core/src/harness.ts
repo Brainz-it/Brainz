@@ -1,8 +1,9 @@
 import { Ledger } from './ledger.ts';
-import type { Actor, Artefact, GateResult, Policy, RunContext, State } from './types.ts';
+import type { Actor, Artefact, GateResult, Mode, Policy, RunContext, State } from './types.ts';
 
 /** Allowed transitions of the governed lifecycle. */
 export const TRANSITIONS: Record<State, State[]> = {
+  CONTEXT: ['INTENT', 'REJECTED'],
   INTENT: ['SPEC', 'REJECTED'],
   SPEC: ['PLAN', 'REJECTED'],
   PLAN: ['EXECUTE', 'REJECTED'],
@@ -16,6 +17,7 @@ export const TRANSITIONS: Record<State, State[]> = {
 
 /** Artefact that must exist before entering a state. */
 const REQUIRED_ARTEFACT: Partial<Record<State, Artefact['type']>> = {
+  INTENT: 'context',
   SPEC: 'intent',
   PLAN: 'spec',
   EXECUTE: 'plan',
@@ -33,17 +35,28 @@ export class Run {
   readonly ledger: Ledger;
   readonly ctx: RunContext;
   private policy: Policy;
-  private _state: State = 'INTENT';
+  readonly mode: Mode;
+  private _state: State;
   private approvals = new Map<State, Map<string, Actor>>();
   private repairs = 0;
   private lastGates: GateResult[] = [];
   private intentAuthor?: string;
 
-  constructor(runId: string, policy: Policy, ledger = new Ledger()) {
+  /**
+   * Greenfield runs start at INTENT. Brownfield runs start at CONTEXT: the existing
+   * codebase must be mapped into a validated living spec before any intent is accepted.
+   */
+  constructor(runId: string, policy: Policy, opts: { mode?: Mode; ledger?: Ledger } = {}) {
     this.policy = policy;
-    this.ledger = ledger;
-    this.ctx = { runId, artefacts: {}, allowedPaths: [] };
-    this.ledger.append('run.created', 'system', { runId, policy: describePolicy(policy) });
+    this.mode = opts.mode ?? 'greenfield';
+    this.ledger = opts.ledger ?? new Ledger();
+    this._state = this.mode === 'brownfield' ? 'CONTEXT' : 'INTENT';
+    this.ctx = { runId, mode: this.mode, artefacts: {}, allowedPaths: [] };
+    this.ledger.append('run.created', 'system', {
+      runId,
+      mode: this.mode,
+      policy: describePolicy(policy),
+    });
   }
 
   get state(): State {

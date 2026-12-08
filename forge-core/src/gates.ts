@@ -6,7 +6,7 @@ export const diffScopeGate: Gate = {
   run(ctx) {
     const files = ctx.artefacts.diff?.files ?? [];
     const outside = files.filter(
-      (f) => !ctx.allowedPaths.some((p) => f === p || f.startsWith(p.endsWith('/') ? p : `${p}/`)),
+      (f) => !ctx.allowedPaths.some((p) => p === '.' || f === p || f.startsWith(p.endsWith('/') ? p : `${p}/`)),
     );
     return {
       gate: 'diff-scope',
@@ -39,6 +39,29 @@ export function commandGate(name: string, exec: () => Promise<{ code: number; ou
     async run() {
       const { code, output } = await exec();
       return { gate: name, passed: code === 0, details: code === 0 ? undefined : output.slice(-2000) };
+    },
+  };
+}
+
+/**
+ * Brownfield: changed files that already had tests must still be covered by a test change
+ * or by the existing suite (reported by the runner as `coveredFiles`). Stand-in for a real
+ * coverage diff; the existing test suite itself runs as a commandGate.
+ */
+export function characterizationGate(coveredFiles: () => string[]): Gate {
+  return {
+    name: 'characterization',
+    run(ctx) {
+      if (ctx.mode !== 'brownfield') return { gate: 'characterization', passed: true, details: 'n/a (greenfield)' };
+      const covered = new Set(coveredFiles());
+      const uncovered = (ctx.artefacts.diff?.files ?? []).filter(
+        (f) => !covered.has(f) && !/\.(test|spec)\.[jt]sx?$/.test(f),
+      );
+      return {
+        gate: 'characterization',
+        passed: uncovered.length === 0,
+        details: uncovered.length ? `no test covers: ${uncovered.join(', ')}` : undefined,
+      };
     },
   };
 }

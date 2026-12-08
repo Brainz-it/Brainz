@@ -8,6 +8,7 @@
 | [`docs/product/02-vision-produit.md`](docs/product/02-vision-produit.md) | Positionnement, ICP, MVP, pricing, go-to-market, risques |
 | [`docs/product/03-architecture.md`](docs/product/03-architecture.md) | Architecture technique, agents, modèle de données, sécurité |
 | [`docs/product/04-roadmap.md`](docs/product/04-roadmap.md) | Plan sur 12 semaines, équipe, budget |
+| [`docs/product/05-developpement-plateforme.md`](docs/product/05-developpement-plateforme.md) | Comment développer la plateforme : greenfield et brownfield, briques, sprints |
 | [`forge-core/`](forge-core/) | Moteur : cycle de vie gouverné, harness, journal d'audit (testé) |
 | [`app/`](app/) | Console SaaS (template Open SaaS : Wasp, React, Stripe) |
 | [`blog/`](blog/) | Site, documentation et blog (Astro) |
