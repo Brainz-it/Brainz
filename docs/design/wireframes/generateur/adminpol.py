@@ -1,17 +1,27 @@
 from shell import *
-seg=f'<div role="radiogroup" aria-label="Mode" style="display: flex; gap: 8px"><label style="border: 2px solid {G}; border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 600; display: flex; gap: 8px; align-items: center"><input type="radio" name="pm" checked style="accent-color: {G}">Brownfield</label><label style="border: 1px solid {LINE}; border-radius: 8px; padding: 10px 14px; font-size: 14px; display: flex; gap: 8px; align-items: center"><input type="radio" name="pm" style="accent-color: {G}">Greenfield</label></div>'
-gates=[("G0","Contexte","Architecte","Humaine"),("G1","Intention","Product owner","Humaine"),("G2","Spec","Architecte + Tech lead","Humaine"),("G3","Plan","Tech lead","Humaine"),("G4","Vérification","–","Automatique"),("G5","Revue","Tech lead + Sécurité","Humaine"),("G6","Journal scellé","–","Automatique")]
-rows=[(f'<b>{g}</b>',p,f'<span style="display: inline-flex; flex-wrap: wrap; gap: 6px">{"".join(chip(r.strip(),"ok") for r in roles.split("+"))}</span>' if roles!="–" else f'<span style="color: {MUTED}">–</span>',chip(k,"neutral" if k=="Automatique" else "wait")) for g,p,roles,k in gates]
-gatec=f'<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px">Portes et rôles signataires</h2>{seg}</div>{table(["Porte","Phase","Rôles requis","Type"],rows,600)}'
-def num(id_,label,val,hint):
-    return f'<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 200px"><label for="{id_}" style="font-size: 14px; font-weight: 600">{label}</label><input id="{id_}" type="number" value="{val}" min="1" style="border: 1px solid #b9c3bd; border-radius: 8px; padding: 11px 12px; font-size: 14px; font-family: Inter, sans-serif; color: {INK}"><span style="font-size: 12px; color: {MUTED}">{hint}</span></div>'
-rules=f'''<h2 style="margin: 0; font-size: 18px">Règles</h2><div style="display: flex; flex-wrap: wrap; gap: 16px">{num("signers","Signataires distincts minimum","3","Sur l\'ensemble du run")}{num("repairs","Essais de réparation","2","Puis escalade au tech lead")}</div>
-<label style="display: flex; gap: 10px; align-items: center; font-size: 14px"><input type="checkbox" checked disabled style="width: 18px; height: 18px; accent-color: {G}">Séparation des tâches : le signataire de l\'intention ne signe pas la revue <span style="color: {MUTED}; font-size: 12px">(toujours active)</span></label>
-<label style="display: flex; gap: 10px; align-items: center; font-size: 14px"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: {G}">Tests de caractérisation exigés sur le code ancien</label>'''
-prot=[".github/",".gitlab-ci.yml",".forge/",".claude/","CLAUDE.md",".semgrep.yml",".gitleaks.toml"]
-pc="".join(f'<li style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid {LINE}; font-size: 13px"><code>{p}</code><span style="color: {MUTED}">par défaut</span></li>' for p in prot)
-protc=f'<h2 style="margin: 0; font-size: 18px">Chemins protégés</h2><p style="margin: 0; font-size: 13px; color: {MUTED}">Jamais modifiables par un agent, même si le plan les inclut.</p><ul style="list-style: none; margin: 0; padding: 0">{pc}</ul><div style="display: flex; gap: 8px; flex-wrap: wrap"><label for="addp" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ajouter un chemin</label><input id="addp" placeholder="infra/terraform/" style="flex: 1 1 160px; border: 1px solid #b9c3bd; border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: Inter, sans-serif">{btn("Ajouter",None,False)}</div>'
-ver=[("Version en vigueur","brownfield v4"),("Hash","sha256 e7f2…19ac"),("Modifiée par","erin · administratrice"),("Runs sur cette version","[NOMBRE]")]
-verc=f'<h2 style="margin: 0; font-size: 18px">Version de la politique</h2><div>{kv(ver)}</div><p style="margin: 0; font-size: 12px; color: {MUTED}; line-height: 1.5">Chaque run fige la politique au démarrage (copie gelée et hachée). Une modification crée la version 5 et ne s\'applique qu\'aux nouveaux runs. Elle est inscrite au journal.</p>{btn("Publier la version 5")}'
-body=f'{admin_tabs("AdminPolitiques")}<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start"><div style="flex: 3 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px">{card(gatec)}{card(rules)}</div><div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px">{card(verc)}{card(protc)}</div></div>'
-print(build("../wf/project/AdminPolitiques.dc.html","Administration : politiques","AdminIA","Politiques de gouvernance","Administration · Réservé aux administrateurs",body,"",1060))
+cur=[("Mode","Brownfield"),("Version active","v4 · sha256 "+H["policy-v4"][1]),("Signataires distincts minimum","3 (plancher de la plateforme, non abaissable)"),("Budget de réparation","2 essais, puis escalade"),("Contrôles G4","tests, build, lint, Semgrep, gitleaks, couverture ≥ 80 %"),("Modèles autorisés","claude-sonnet (agents), claude-haiku (index)"),("Chemins interdits","infra/prod/**, .github/workflows/**")]
+curc=f'{head("Politique active", chip("Gelée et hashée","ok"))}<div>{kv(cur)}</div>{p("Un run garde la politique en vigueur à son démarrage : un changement ne s\'applique qu\'aux nouveaux runs.",12)}'
+diff=f'''<pre style="margin: 0; background: {BG}; border-radius: 8px; padding: 12px; font-size: 12px; line-height: 1.6; overflow-x: auto"><code>  gates:
+    G4:
+      checks: [tests, build, lint, semgrep, gitleaks]
+<span style="background: #f8e4df">-     coverage_min: 80</span>
+<span style="background: #eaf6dc">+     coverage_min: 85</span>
+    G5:
+<span style="background: #eaf6dc">+     require_role: securite   # proposé par iso27001-pack</span>
+  models:
+    allow: [claude-sonnet, claude-haiku]</code></pre>'''
+prop=f'''{head("Proposition : version 5", chip("Attend la sécurité","wait"))}
+<div>{kv([("Proposée par","erin (administratrice), aujourd\'hui 10:12"),("Motif","Alignement ISO 27001 : revue sécurité en G5, couverture relevée"),("Hash proposé","sha256 "+H["policy-v5"][1])])}</div>
+<h3 style="margin: 0; font-size: 14px">Différences v4 → v5</h3>{diff}
+{fourEyes("La version 5","erin","dan (sécurité)")}
+<div style="display: flex; flex-wrap: wrap; gap: 8px">{btn("Approuver (sécurité)",disabled=True)}{btn("Retirer la proposition…",None,False,"openReject",danger=True)}</div>{p("Vous êtes l\'autrice de la proposition : vous ne pouvez pas l\'approuver.",12)}'''
+newp=f'''{h2("Proposer une nouvelle version")}
+{p("Vous modifiez un brouillon ; rien n\'est actif tant que la sécurité n\'a pas approuvé.")}
+<div style="display: flex; flex-wrap: wrap; gap: 16px">{field("minsig","Signataires distincts minimum","3","number","Ne peut pas descendre sous 3 en brownfield.")}{field("rep","Budget de réparation","2","number","Au-delà, le run passe en escalade.")}</div>
+{textarea("motif-pol","Motif (obligatoire)","",2,True)}
+<div>{btn("Proposer la version…",None,True,"openSign")}</div>'''
+hist=[("v4","Active depuis le 02/10 · proposée par erin, approuvée par dan"),("v3","02/09 → 02/10 · ajout de gitleaks en G4"),("v2","15/08 → 02/09 · budget de réparation de 3 à 2")]
+d=dialog("dlgSign","Proposer la version 5",f'<div>{kv([("Approbation requise","dan (sécurité)"),("Délai d\'approbation","48 h, puis la proposition expire"),("Effet","nouveaux runs seulement")])}</div>{reauth()}',btn("Envoyer pour approbation",None,True,"close"))
+d2=dialog("dlgReject","Retirer la proposition v5",f'{textarea("mw","Motif (obligatoire)","",2,True)}',btn("Retirer",None,False,"close",danger=True))
+body=admin_tabs("AdminPolitiques")+two(card(curc)+card(prop)+card(newp), history(hist)+card(f'{h2("Règles non modifiables")}<ul style="margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.7"><li>Les agents ne changent jamais l\'état d\'un run.</li><li>Une personne, un rôle par porte.</li><li>Le signataire de l\'intention ne signe pas la revue.</li><li>Le journal est chaîné et scellé.</li></ul>'))+d+d2
+print(page("AdminPolitiques.dc.html","Administration : politiques","AdminIA","erin","Politiques de gouvernance","Administration · Réservé aux administrateurs",body,"",1380,LOGIC_GATE))

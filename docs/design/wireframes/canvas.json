@@ -14,7 +14,7 @@
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 900,
+   "h": 960,
    "title": "1 · Tableau de bord",
    "expand": "fill",
    "is_interactive": true
@@ -23,7 +23,7 @@
    "x": 1520,
    "y": 0,
    "w": 1440,
-   "h": 1120,
+   "h": 1060,
    "title": "2 · Nouveau projet",
    "expand": "fill",
    "is_interactive": true
@@ -32,89 +32,134 @@
    "x": 3040,
    "y": 0,
    "w": 1440,
-   "h": 1040,
+   "h": 920,
    "title": "3 · Contexte brownfield (G0)",
    "expand": "fill",
    "is_interactive": true
   },
-  "Spec.dc.html": {
+  "Intention.dc.html": {
    "x": 4560,
    "y": 0,
    "w": 1440,
-   "h": 1100,
-   "title": "4 · Intention et spec (G1, G2)",
+   "h": 1160,
+   "title": "4 · Intention (G1)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Spec.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1040,
+   "title": "5 · Spec (G2)",
    "expand": "fill",
    "is_interactive": true
   },
   "Plan.dc.html": {
-   "x": 0,
-   "y": 1560,
+   "x": 7600,
+   "y": 0,
    "w": 1440,
-   "h": 1220,
-   "title": "5 · Plan (G3)",
+   "h": 1360,
+   "title": "6 · Plan (G3)",
    "expand": "fill",
    "is_interactive": true
   },
   "Execution.dc.html": {
-   "x": 1520,
-   "y": 1560,
+   "x": 0,
+   "y": 1720,
    "w": 1440,
-   "h": 1080,
-   "title": "6 · Exécution et vérification (G4)",
+   "h": 1140,
+   "title": "7 · Exécution et vérification (G4)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Escalade.dc.html": {
+   "x": 1520,
+   "y": 1720,
+   "w": 1440,
+   "h": 1160,
+   "title": "8 · Escalade après 2 réparations",
    "expand": "fill",
    "is_interactive": true
   },
   "Revue.dc.html": {
    "x": 3040,
-   "y": 1560,
+   "y": 1720,
    "w": 1440,
-   "h": 1180,
-   "title": "7 · Revue du diff (G5)",
+   "h": 1500,
+   "title": "9 · Revue du diff (G5)",
    "expand": "fill",
    "is_interactive": true
   },
   "Livraison.dc.html": {
    "x": 4560,
-   "y": 1560,
+   "y": 1720,
    "w": 1440,
-   "h": 1140,
-   "title": "8 · Livraison et journal (G6)",
+   "h": 1500,
+   "title": "10 · Livraison et journal scellé (G6)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Audit.dc.html": {
+   "x": 6080,
+   "y": 1720,
+   "w": 1440,
+   "h": 960,
+   "title": "11 · Vue auditeur",
    "expand": "fill",
    "is_interactive": true
   },
   "AdminIA.dc.html": {
    "x": 0,
-   "y": 3200,
+   "y": 3580,
    "w": 1440,
-   "h": 1000,
-   "title": "9 · Clé IA (BYOK)",
+   "h": 1200,
+   "title": "12 · Clé IA",
    "expand": "fill",
    "is_interactive": true
   },
   "AdminPlugins.dc.html": {
    "x": 1520,
-   "y": 3200,
+   "y": 3580,
    "w": 1440,
-   "h": 1260,
-   "title": "10 · Plugins",
+   "h": 1360,
+   "title": "13 · Plugins",
    "expand": "fill",
    "is_interactive": true
   },
   "AdminPolitiques.dc.html": {
    "x": 3040,
-   "y": 3200,
+   "y": 3580,
    "w": 1440,
-   "h": 1120,
-   "title": "11 · Politiques de gouvernance",
+   "h": 1600,
+   "title": "14 · Politiques",
    "expand": "fill",
    "is_interactive": true
   },
   "AdminRunners.dc.html": {
    "x": 4560,
-   "y": 3200,
+   "y": 3580,
    "w": 1440,
-   "h": 1080,
-   "title": "12 · Runners et on-premise",
+   "h": 1100,
+   "title": "15 · Runners et déploiement",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Equipe.dc.html": {
+   "x": 6080,
+   "y": 3580,
+   "w": 1440,
+   "h": 880,
+   "title": "16 · Équipe et sécurité",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etats.dc.html": {
+   "x": 0,
+   "y": 5540,
+   "w": 1440,
+   "h": 980,
+   "title": "17 · États vides, erreurs et chargement",
    "expand": "fill",
    "is_interactive": true
   }
@@ -123,37 +168,49 @@
   "Main.dc.html",
   "Nouveau.dc.html",
   "Contexte.dc.html",
+  "Intention.dc.html",
   "Spec.dc.html",
   "Plan.dc.html",
   "Execution.dc.html",
+  "Escalade.dc.html",
   "Revue.dc.html",
   "Livraison.dc.html",
+  "Audit.dc.html",
   "AdminIA.dc.html",
   "AdminPlugins.dc.html",
   "AdminPolitiques.dc.html",
-  "AdminRunners.dc.html"
+  "AdminRunners.dc.html",
+  "Equipe.dc.html",
+  "Etats.dc.html"
  ],
  "notes": {
   "row1": {
    "x": 0,
-   "y": -300,
-   "text": "Cadrage : du projet au plan signé",
+   "y": -240,
+   "text": "Cadrage : du projet au plan signé (G0 à G3)",
    "kind": "title1",
-   "maxW": 6000
+   "maxW": 8000
   },
   "row2": {
    "x": 0,
-   "y": 1260,
-   "text": "Réalisation : exécution, revue, preuve",
+   "y": 1480,
+   "text": "Réalisation : exécution, escalade, revue, preuve",
    "kind": "title1",
-   "maxW": 6000
+   "maxW": 8000
   },
   "row3": {
    "x": 0,
-   "y": 2900,
-   "text": "Administration : clé IA, plugins, politiques, runners",
+   "y": 3340,
+   "text": "Administration : quatre yeux sur chaque changement sensible",
    "kind": "title1",
-   "maxW": 6000
+   "maxW": 8000
+  },
+  "row4": {
+   "x": 0,
+   "y": 5300,
+   "text": "Référence",
+   "kind": "title1",
+   "maxW": 8000
   }
  },
  "designSystems": []
