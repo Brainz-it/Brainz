@@ -1,5 +1,7 @@
 # forge-core
 
+> **Déplacé.** Ce prototype est maintenu dans `Brainz-it/brainz-core`, sous `packages/governance` (`@brainz/governance`), avec son historique. Cette copie reste pour référence du dossier de conception et n'évolue plus.
+
 Le harnais de gouvernance de Brainz Forge : `CONTEXT → INTENT → SPEC → PLAN → EXECUTE → VERIFY ⇄ REPAIR → (ESCALATED) → REVIEW → DELIVERED`, avec `REJECTED` et `ABORTED` comme sorties.
 
 - **Qui agit** : les rôles viennent d'un annuaire côté serveur ; les agents ne changent jamais l'état ; les transitions automatiques sont réservées à la plateforme ; abandon, rejet et révision exigent un rôle et un motif.

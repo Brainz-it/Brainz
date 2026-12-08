@@ -10,7 +10,9 @@
 | [`docs/product/04-roadmap.md`](docs/product/04-roadmap.md) | Plan sur 12 semaines, équipe, budget |
 | [`docs/product/05-developpement-plateforme.md`](docs/product/05-developpement-plateforme.md) | Comment développer la plateforme : greenfield et brownfield, briques, sprints |
 | [`docs/design/dossier-conception.html`](docs/design/dossier-conception.html) | **Dossier de conception v0.2 (référence)** : spec fonctionnelle, parcours, wireframes, design UI, architecture, harnais Claude Code et gouvernance, sécurité, conformité, exploitation, hébergement, économie, timeline |
-| [`forge-core/`](forge-core/) | Moteur : cycle de vie gouverné, harness, journal d'audit (testé) |
+| [`forge-core/`](forge-core/) | Prototype du moteur de gouvernance. Désormais maintenu dans `Brainz-it/brainz-core` (`packages/governance`) |
+| `Brainz-it/brainz-core` (privé) | Code commun Security et Forge : plugin-sdk, schema, ai, agent, governance, runner |
+| `Brainz-it/brainz-forge` (privé) | Produit Brainz Forge, avec `core/` intégré par git subtree |
 | [`app/`](app/) | Console SaaS (template Open SaaS : Wasp, React, Stripe) |
 | [`blog/`](blog/) | Site, documentation et blog (Astro) |
 
