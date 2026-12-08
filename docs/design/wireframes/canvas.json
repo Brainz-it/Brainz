@@ -1,0 +1,160 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-08T14:10:00Z"
+ },
+ "title": "Wireframes Brainz Forge",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "1 · Tableau de bord",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Nouveau.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1120,
+   "title": "2 · Nouveau projet",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Contexte.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1040,
+   "title": "3 · Contexte brownfield (G0)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Spec.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "title": "4 · Intention et spec (G1, G2)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Plan.dc.html": {
+   "x": 0,
+   "y": 1560,
+   "w": 1440,
+   "h": 1220,
+   "title": "5 · Plan (G3)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Execution.dc.html": {
+   "x": 1520,
+   "y": 1560,
+   "w": 1440,
+   "h": 1080,
+   "title": "6 · Exécution et vérification (G4)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Revue.dc.html": {
+   "x": 3040,
+   "y": 1560,
+   "w": 1440,
+   "h": 1180,
+   "title": "7 · Revue du diff (G5)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Livraison.dc.html": {
+   "x": 4560,
+   "y": 1560,
+   "w": 1440,
+   "h": 1140,
+   "title": "8 · Livraison et journal (G6)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminIA.dc.html": {
+   "x": 0,
+   "y": 3200,
+   "w": 1440,
+   "h": 1000,
+   "title": "9 · Clé IA (BYOK)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminPlugins.dc.html": {
+   "x": 1520,
+   "y": 3200,
+   "w": 1440,
+   "h": 1260,
+   "title": "10 · Plugins",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminPolitiques.dc.html": {
+   "x": 3040,
+   "y": 3200,
+   "w": 1440,
+   "h": 1120,
+   "title": "11 · Politiques de gouvernance",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminRunners.dc.html": {
+   "x": 4560,
+   "y": 3200,
+   "w": 1440,
+   "h": 1080,
+   "title": "12 · Runners et on-premise",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Nouveau.dc.html",
+  "Contexte.dc.html",
+  "Spec.dc.html",
+  "Plan.dc.html",
+  "Execution.dc.html",
+  "Revue.dc.html",
+  "Livraison.dc.html",
+  "AdminIA.dc.html",
+  "AdminPlugins.dc.html",
+  "AdminPolitiques.dc.html",
+  "AdminRunners.dc.html"
+ ],
+ "notes": {
+  "row1": {
+   "x": 0,
+   "y": -300,
+   "text": "Cadrage : du projet au plan signé",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "row2": {
+   "x": 0,
+   "y": 1260,
+   "text": "Réalisation : exécution, revue, preuve",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "row3": {
+   "x": 0,
+   "y": 2900,
+   "text": "Administration : clé IA, plugins, politiques, runners",
+   "kind": "title1",
+   "maxW": 6000
+  }
+ },
+ "designSystems": []
+}
