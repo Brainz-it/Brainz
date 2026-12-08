@@ -1,0 +1,12 @@
+{
+  "name": "forge-core",
+  "version": "0.1.0",
+  "description": "Governed lifecycle engine: state machine, governance harness, hash-chained audit ledger",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "demo": "node src/demo.ts"
+  }
+}
